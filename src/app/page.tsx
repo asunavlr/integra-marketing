@@ -27,8 +27,8 @@ const FALAS = Object.values(FEEDBACKS);
 const WALL = [
   { top: "-45%", mult: 2.0, imgs: ["/images/w-candy-placa.jpg", "/images/filmmaker.jpg", "/images/w-realize-logo.jpg"] },
   { top: "-95%", mult: 3.3, imgs: ["/images/retrato.jpg", "/images/w-percebeiras-placa.jpg", "/images/celular-maos.jpg"] },
-  { top: "-45%", mult: 1.25, imgs: ["/images/cadeira.jpg", "/images/instagram-tela.jpg", "/images/cadeira-close.jpg"] },
-  { top: "-75%", mult: 3.0, imgs: ["/images/retrato-close.jpg", "/images/instagram.jpg", "/images/celular.jpg"] },
+  { top: "-45%", mult: 1.25, imgs: ["/images/cadeira.jpg", "/images/w-candy-sacola.jpg", "/images/cadeira-close.jpg"] },
+  { top: "-75%", mult: 3.0, imgs: ["/images/retrato-close.jpg", "/images/instagram-tela.jpg", "/images/celular.jpg"] },
 ];
 
 // Título com letras que se espalham e convergem no scroll (skiper31),
