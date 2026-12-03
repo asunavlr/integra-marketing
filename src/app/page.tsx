@@ -25,10 +25,10 @@ const FALAS = Object.values(FEEDBACKS);
 // Parede de fotos estilo skiper30: 4 colunas, cada uma correndo numa
 // velocidade (múltiplo da altura da tela), com offset inicial próprio.
 const WALL = [
-  { top: "-45%", mult: 2.0, imgs: ["/images/retrato-close.jpg", "/images/filmmaker.jpg", "/images/instagram-tela.jpg"] },
-  { top: "-95%", mult: 3.3, imgs: ["/images/instagram.jpg", "/images/celular.jpg", "/images/celular-maos.jpg"] },
-  { top: "-45%", mult: 1.25, imgs: ["/images/cadeira.jpg", "/images/cadeira-close.jpg", "/images/retrato.jpg"] },
-  { top: "-75%", mult: 3.0, imgs: ["/images/retrato.jpg", "/images/instagram-tela.jpg", "/images/retrato-close.jpg"] },
+  { top: "-45%", mult: 2.0, imgs: ["/images/w-candy-placa.jpg", "/images/filmmaker.jpg", "/images/w-realize-logo.jpg"] },
+  { top: "-95%", mult: 3.3, imgs: ["/images/retrato.jpg", "/images/w-percebeiras-placa.jpg", "/images/celular-maos.jpg"] },
+  { top: "-45%", mult: 1.25, imgs: ["/images/w-realize-caneca.jpg", "/images/cadeira.jpg", "/images/w-candy-sacola.jpg"] },
+  { top: "-75%", mult: 3.0, imgs: ["/images/instagram-tela.jpg", "/images/w-percebeiras-vinho.jpg", "/images/retrato-close.jpg"] },
 ];
 
 // Título com letras que se espalham e convergem no scroll (skiper31),
