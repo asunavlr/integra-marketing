@@ -469,7 +469,7 @@ export default function V2() {
           sem afeto não sustenta.
         </h2>
         <div className="v2sobre__grade">
-          {[["+50", "empresas atendidas"], ["Desde 2024", "de estrada"], ["4 frentes", "vídeo, anúncio, consultoria e marca"]].map(([k, v]) => (
+          {[["+50", "empresas atendidas"], ["Desde 2024", "impulsionando negócios"], ["4 frentes", "vídeo, anúncio, consultoria e marca"]].map(([k, v]) => (
             <div className="v2stat v2-reveal" key={k}><strong>{k}</strong><span>{v}</span></div>
           ))}
         </div>
