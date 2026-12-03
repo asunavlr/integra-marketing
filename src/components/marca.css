@@ -1,0 +1,80 @@
+/* Universo da marca: tudo deriva das 4 cores do tema de cada identidade. */
+.mc {
+  position: fixed; inset: 0; z-index: 85;
+  overflow-y: auto; overscroll-behavior: contain;
+  background: var(--mc-fundo); color: var(--mc-tinta);
+}
+.mc__barra, .mc__hero, .mc__pecas, .mc__paleta, .mc__cta, .mc__prox { width: min(1180px, 100% - 32px); margin-inline: auto; }
+
+.mc__barra {
+  position: sticky; top: 0; z-index: 2;
+  display: flex; align-items: center; justify-content: space-between; height: 72px;
+  background: color-mix(in srgb, var(--mc-fundo) 86%, transparent); backdrop-filter: blur(10px);
+}
+.mc__barra button {
+  display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px;
+  border: 1px solid color-mix(in srgb, var(--mc-tinta) 22%, transparent); border-radius: 999px;
+  background: transparent; color: inherit; font: inherit; font-size: 13px; cursor: pointer;
+}
+.mc__barra button:hover { border-color: var(--mc-destaque); color: var(--mc-destaque); }
+.mc__barra span { font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.6; }
+
+.mc__hero { padding: clamp(48px, 9vh, 120px) 0 clamp(40px, 6vh, 80px); text-align: center; }
+.mc__rot { margin: 0; font-size: 12px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--mc-destaque); }
+.mc h1 {
+  margin: 16px 0 0; font-family: var(--v2-display), serif; font-weight: 400;
+  font-size: clamp(52px, 10vw, 150px); line-height: 0.95; letter-spacing: -0.03em;
+}
+.mc__hist { margin: 28px auto 0; max-width: 56ch; font-size: clamp(17px, 1.6vw, 21px); line-height: 1.6; opacity: 0.8; }
+.mc__entregas { list-style: none; margin: 32px 0 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.mc__entregas li {
+  padding: 7px 14px; border-radius: 999px; font-size: 13px;
+  border: 1px solid color-mix(in srgb, var(--mc-tinta) 20%, transparent);
+}
+
+.mc__pecas { display: grid; gap: clamp(28px, 5vw, 64px); }
+.mc__peca { margin: 0 auto; width: min(100%, 920px); }
+.mc__peca-img { overflow: hidden; border-radius: clamp(14px, 2vw, 24px); background: var(--mc-fundo2); }
+.mc__peca-img img { width: 100%; height: 112%; margin-top: -6%; display: block; object-fit: cover; aspect-ratio: 16 / 9; }
+.mc__peca figcaption { display: flex; gap: 14px; align-items: baseline; margin-top: 14px; font-size: 15px; opacity: 0.85; }
+.mc__peca figcaption span { font-size: 12px; letter-spacing: 0.14em; color: var(--mc-destaque); }
+
+.mc__paleta { margin-top: clamp(72px, 10vw, 140px); }
+.mc__cores { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 16px; margin-top: 20px; }
+.mc__cor { display: flex; flex-direction: column; gap: 4px; }
+.mc__cor span {
+  display: block; aspect-ratio: 1; border-radius: 18px; margin-bottom: 10px;
+  border: 1px solid color-mix(in srgb, var(--mc-tinta) 14%, transparent);
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.mc__cor:hover span { transform: translateY(-6px) rotate(-2deg); }
+.mc__cor strong { font-size: 16px; font-weight: 600; }
+.mc__cor small { font-size: 13px; opacity: 0.6; font-variant-numeric: tabular-nums; }
+
+.mc__cta {
+  margin-top: clamp(72px, 10vw, 140px); padding: clamp(36px, 6vw, 80px);
+  border-radius: clamp(18px, 2.4vw, 32px); background: var(--mc-fundo2); color: var(--mc-tinta2);
+  text-align: center;
+}
+.mc__cta h2 { margin: 0 auto; max-width: 18ch; font-family: var(--v2-display), serif; font-weight: 400; font-size: clamp(30px, 4.4vw, 60px); line-height: 1.08; }
+.mc__cta a {
+  display: inline-flex; align-items: center; gap: 10px; margin-top: 28px;
+  padding: 15px 26px; border-radius: 999px; text-decoration: none; font-weight: 600;
+  background: var(--mc-destaque); color: #fff; transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.mc__cta a:hover { transform: translateY(-2px); }
+
+.mc__prox {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-top: clamp(56px, 7vw, 96px); margin-bottom: 72px; padding: 28px 0 0;
+  border: 0; border-top: 1px solid color-mix(in srgb, var(--mc-tinta) 18%, transparent);
+  background: none; color: inherit; text-align: left; cursor: pointer;
+}
+.mc__prox small { display: block; font-size: 13px; opacity: 0.6; }
+.mc__prox span { font-family: var(--v2-display), serif; font-size: clamp(28px, 3.4vw, 44px); }
+.mc__prox:hover svg { transform: translate(4px, -4px); }
+.mc__prox svg { transition: transform 0.35s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .mc__peca-img img { transform: none !important; }
+}

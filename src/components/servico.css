@@ -85,6 +85,15 @@
 .sv__projeto-cabeca h2 { margin: 10px 0 8px; font-family: var(--v2-display), serif; font-weight: 400; font-size: clamp(30px, 3.4vw, 44px); }
 .sv__projeto-cabeca p:last-child { margin: 0; color: var(--tinta-fraca); font-size: 15px; }
 .sv__car { margin-top: 24px; }
+.sv__mundo {
+  display: inline-flex; align-items: center; gap: 12px; margin-top: 18px;
+  padding: 12px 18px; border-radius: 999px; font-size: 14px; font-weight: 600; text-decoration: none;
+  box-shadow: 0 14px 30px -18px rgba(0,0,0,.45); border: 1px solid rgba(0,0,0,.08);
+  transition: transform 0.35s var(--curva);
+}
+.sv__mundo:hover { transform: translateY(-2px); }
+.sv__mundo-cores { display: inline-flex; }
+.sv__mundo-cores i { width: 14px; height: 14px; border-radius: 50%; margin-left: -4px; border: 2px solid rgba(255,255,255,.7); }
 .sv__car-trilho {
   display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory;
   scrollbar-width: none;

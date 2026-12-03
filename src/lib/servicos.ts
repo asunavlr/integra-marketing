@@ -18,7 +18,8 @@ export type Servico = {
   etapas: [string, string][];
   galeria: string[];
   paraQuem: string;
-  projetos?: { nome: string; desc: string; imgs: string[] }[];
+  // Slugs de MARCAS (projetos reais mostrados neste serviço).
+  projetos?: string[];
   feedbacks: string[];
 };
 
@@ -47,23 +48,7 @@ const LISTA: Servico[] = [
     galeria: ["/images/retrato-close.jpg", "/images/candy-sacola.jpg", "/images/cadeira.jpg"],
     paraQuem: "Empresas que cresceram mais rápido que a própria marca e hoje sentem que a imagem não acompanha a qualidade do serviço.",
     feedbacks: ["fb1"],
-    projetos: [
-      {
-        nome: "Candy Doceria",
-        desc: "Logo, paleta e aplicações para uma doceria: placa de fachada e sacola.",
-        imgs: ["/images/candy-logo.jpg", "/images/candy-placa.jpg", "/images/candy-sacola.jpg", "/images/candy-cores.jpg"],
-      },
-      {
-        nome: "Realize Group Brasil",
-        desc: "Logo principal e secundária em dourado e grafite, paleta e aplicação em canecas.",
-        imgs: ["/images/realize-logo.jpg", "/images/realize-secundaria.jpg", "/images/realize-caneca.jpg", "/images/realize-cores.jpg"],
-      },
-      {
-        nome: "Percebeiras",
-        desc: "Identidade para um café: logo, versões em fundo claro e colorido e placa de fachada.",
-        imgs: ["/images/percebeiras-logo.jpg", "/images/percebeiras-versoes.jpg", "/images/percebeiras-placa.jpg"],
-      },
-    ],
+    projetos: ["candy", "realize", "percebeiras"],
   },
   {
     slug: "captacao-conteudo",
@@ -169,3 +154,81 @@ export const FEEDBACKS: Record<string, { q: string; c: string; print: string }> 
     print: "/images/feedback-4.jpg",
   },
 };
+
+// Identidades criadas pela Íntegra. Cada uma abre uma página própria
+// (#marca/<slug>) vestida com as cores da marca.
+export type Marca = {
+  slug: string;
+  nome: string;
+  segmento: string;
+  desc: string;
+  historia: string;
+  // tinta2: texto sobre fundo2 (bloco de chamada).
+  tema: { fundo: string; fundo2: string; tinta: string; tinta2: string; destaque: string };
+  cores: { hex: string; nome: string }[];
+  entregas: string[];
+  pecas: { img: string; legenda: string }[];
+};
+
+export const MARCAS: Marca[] = [
+  {
+    slug: "candy",
+    nome: "Candy Doceria",
+    segmento: "Doceria",
+    desc: "Logo, paleta e aplicações para uma doceria: placa de fachada e sacola.",
+    historia: "Uma marca doce sem ser infantil: tipografia arredondada, o cupcake como símbolo e um rosa vivo equilibrado por tons de verde sálvia.",
+    tema: { fundo: "#f8efe6", fundo2: "#a8c09f", tinta: "#3d2b33", tinta2: "#2f3a2c", destaque: "#e64f98" },
+    cores: [
+      { hex: "#A8C09F", nome: "Sálvia" },
+      { hex: "#7F8E7C", nome: "Verde musgo" },
+      { hex: "#E64F98", nome: "Rosa Candy" },
+    ],
+    entregas: ["Logo", "Paleta de cores", "Placa de fachada", "Sacola"],
+    pecas: [
+      { img: "/images/candy-logo.jpg", legenda: "O logo" },
+      { img: "/images/candy-placa.jpg", legenda: "Placa de fachada" },
+      { img: "/images/candy-sacola.jpg", legenda: "Sacola" },
+      { img: "/images/candy-cores.jpg", legenda: "Paleta" },
+    ],
+  },
+  {
+    slug: "realize",
+    nome: "Realize Group Brasil",
+    segmento: "Negócios automotivos",
+    desc: "Logo principal e secundária em dourado e grafite, paleta e aplicação em canecas.",
+    historia: "Confiança em primeiro lugar: o aperto de mãos dentro do carro, dourado sobre grafite, com uma versão secundária para fundos claros.",
+    tema: { fundo: "#232222", fundo2: "#393737", tinta: "#efefef", tinta2: "#efefef", destaque: "#bea268" },
+    cores: [
+      { hex: "#9B714E", nome: "Bronze" },
+      { hex: "#BEA268", nome: "Dourado" },
+      { hex: "#393737", nome: "Grafite" },
+      { hex: "#EFEFEF", nome: "Gelo" },
+    ],
+    entregas: ["Logo principal", "Logo secundária", "Paleta de cores", "Canecas"],
+    pecas: [
+      { img: "/images/realize-logo.jpg", legenda: "Logo principal" },
+      { img: "/images/realize-secundaria.jpg", legenda: "Logo secundária" },
+      { img: "/images/realize-caneca.jpg", legenda: "Canecas" },
+      { img: "/images/realize-cores.jpg", legenda: "Paleta" },
+    ],
+  },
+  {
+    slug: "percebeiras",
+    nome: "Percebeiras",
+    segmento: "Café",
+    desc: "Identidade para um café: logo, versões em fundo claro e colorido e placa de fachada.",
+    historia: "O nosso café: uma xícara desenhada em traço solto, tipografia clássica e tons de café, creme e vinho.",
+    tema: { fundo: "#f5ead2", fundo2: "#6b4a20", tinta: "#3a2414", tinta2: "#f5ead2", destaque: "#9b322c" },
+    cores: [
+      { hex: "#F5EAD2", nome: "Creme" },
+      { hex: "#6B4A20", nome: "Café" },
+      { hex: "#9B322C", nome: "Vinho" },
+    ],
+    entregas: ["Logo", "Versões de cor", "Placa de fachada"],
+    pecas: [
+      { img: "/images/percebeiras-logo.jpg", legenda: "O logo" },
+      { img: "/images/percebeiras-versoes.jpg", legenda: "Versões em fundo claro e colorido" },
+      { img: "/images/percebeiras-placa.jpg", legenda: "Placa de fachada" },
+    ],
+  },
+];

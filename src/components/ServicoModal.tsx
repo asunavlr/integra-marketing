@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowLeft, ArrowRight, ArrowUpRight, X } from "lucide-react";
-import { FEEDBACKS, SERVICOS } from "@/lib/servicos";
+import { FEEDBACKS, MARCAS, SERVICOS } from "@/lib/servicos";
 import { linkWhatsApp } from "@/lib/contato";
 import "./servico.css";
 
@@ -79,14 +79,21 @@ export function ServicoModal({ slug, onClose, onIr }: { slug: string | null; onC
               </dl>
             </div>
 
-            {s.projetos?.map((p) => (
-              <section className="sv__projeto" key={p.nome}>
+            {s.projetos?.map((slug) => MARCAS.find((m) => m.slug === slug)!).map((p) => (
+              <section className="sv__projeto" key={p.slug}>
                 <div className="sv__projeto-cabeca">
-                  <p className="sv__rot">Trabalho feito</p>
+                  <p className="sv__rot">Trabalho feito · {p.segmento}</p>
                   <h2>{p.nome}</h2>
                   <p>{p.desc}</p>
                 </div>
-                <Carrossel imgs={p.imgs} alt={`${p.nome}: ${s.t}`} />
+                <Carrossel imgs={p.pecas.map((x) => x.img)} alt={`${p.nome}: ${s.t}`} />
+                <a className="sv__mundo" href={`#marca/${p.slug}`} style={{ background: p.tema.fundo, color: p.tema.tinta }}>
+                  <span className="sv__mundo-cores" aria-hidden>
+                    {p.cores.slice(0, 3).map((c) => <i key={c.hex} style={{ background: c.hex }} />)}
+                  </span>
+                  Entrar no universo da {p.nome}
+                  <ArrowUpRight size={18} />
+                </a>
               </section>
             ))}
 

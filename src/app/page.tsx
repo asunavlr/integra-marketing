@@ -14,6 +14,7 @@ import { Link001 } from "@/components/ui/skiper-ui/skiper40";
 import { VariableFontHover } from "@/components/ui/variable-font-hover";
 import { FEEDBACKS, SERVICOS } from "@/lib/servicos";
 import { ServicoModal } from "@/components/ServicoModal";
+import { MarcaPagina } from "@/components/MarcaPagina";
 import "./home.css";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -55,6 +56,7 @@ export default function V2() {
   const [claro, setClaro] = useState(true);
   const [menuAberto, setMenuAberto] = useState(false);
   const [servico, setServico] = useState<string | null>(null);
+  const [marca, setMarca] = useState<string | null>(null);
   const [submenu, setSubmenu] = useState<string | null>(null);
 
   // Detalhe do serviço vive no hash (#servico/<slug>): dá para compartilhar o
@@ -63,6 +65,8 @@ export default function V2() {
     const ler = () => {
       const m = location.hash.match(/^#servico\/(.+)$/);
       setServico(m ? m[1] : null);
+      const mc = location.hash.match(/^#marca\/(.+)$/);
+      setMarca(mc ? mc[1] : null);
     };
     ler();
     addEventListener("hashchange", ler);
@@ -71,9 +75,10 @@ export default function V2() {
 
   useEffect(() => {
     const l = lenisRef.current;
-    if (servico) l?.stop(); else l?.start();
-    document.documentElement.style.overflow = servico ? "hidden" : "";
-  }, [servico]);
+    const aberto = !!(servico || marca);
+    if (aberto) l?.stop(); else l?.start();
+    document.documentElement.style.overflow = aberto ? "hidden" : "";
+  }, [servico, marca]);
 
   const abrirServico = (slug: string) => { location.hash = `servico/${slug}`; };
   // Submenus do hover na navbar (desktop), no espírito do portfólio.
@@ -327,6 +332,11 @@ export default function V2() {
     <div className={`v2 ${claro ? "v2--claro" : ""}`} ref={raiz}>
       <div className="v2__grao" aria-hidden />
       <ServicoModal slug={servico} onClose={fecharServico} onIr={abrirServico} />
+      <MarcaPagina
+        slug={marca}
+        onClose={() => { location.hash = "servico/identidade-visual"; }}
+        onIr={(slug) => { location.hash = `marca/${slug}`; }}
+      />
 
       {/* CTA flutuante do WhatsApp. */}
       <a
