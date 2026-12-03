@@ -35,6 +35,11 @@ const FALAS = [
     c: "Social media",
     print: "/images/feedback-3.jpg",
   },
+  {
+    q: "Ficou show os novos posts! Pessoas elogiando os novos posts do Instagram.",
+    c: "Social media",
+    print: "/images/feedback-4.jpg",
+  },
 ];
 
 // Parede de fotos estilo skiper30: 4 colunas, cada uma correndo numa
