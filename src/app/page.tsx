@@ -601,6 +601,7 @@ export default function V2() {
         <div className="v2ft__base v2ft__anim">
           <span>© {new Date().getFullYear()} Íntegra Consultoria de Marketing</span>
           <span>Identidade · Conteúdo · Tráfego</span>
+          <a className="v2ft__credito" href="https://comply.website" target="_blank" rel="noreferrer noopener">Made by Comply</a>
         </div>
          </div>
         </div>
