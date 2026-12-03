@@ -654,3 +654,4 @@ img[src*="captacao-cirurgia"] { object-position: center 68%; }
   .v2h { perspective: none !important; }
   .v2h__mid { transform-style: flat !important; will-change: auto !important; }
 }
+@media (max-width: 760px) { .v2wall { background: transparent !important; box-shadow: none !important; } .v2wall::before, .v2wall::after { display: none !important; } }
