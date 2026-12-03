@@ -45,7 +45,7 @@ const LISTA: Servico[] = [
       ["Criação", "Desenho do logo e do sistema, com ajustes até ficar certo."],
       ["Entrega", "Arquivos finais, manual e as primeiras aplicações prontas."],
     ],
-    galeria: ["/images/retrato-close.jpg", "/images/candy-sacola.jpg", "/images/cadeira.jpg"],
+    galeria: ["/images/retrato-close.jpg", "/images/celular.jpg", "/images/cadeira.jpg"],
     paraQuem: "Empresas que cresceram mais rápido que a própria marca e hoje sentem que a imagem não acompanha a qualidade do serviço.",
     feedbacks: ["fb1"],
     projetos: ["candy", "realize", "percebeiras"],
