@@ -55,7 +55,7 @@ function Kinetic({ text, className }: { text: string; className?: string }) {
 }
 
 // Seções observadas pelo grifo da navbar, na ordem em que aparecem.
-const SECOES = ["sobre", "servicos", "portfolio", "depoimentos", "contato"];
+const SECOES = ["sobre", "servicos", "portfolio", "clientes", "depoimentos", "contato"];
 
 export default function V2() {
   const [scrolled, setScrolled] = useState(false);
