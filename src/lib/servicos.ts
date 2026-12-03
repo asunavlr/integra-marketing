@@ -96,7 +96,7 @@ const LISTA: Servico[] = [
     ],
     galeria: ["/images/instagram-tela.jpg", "/images/celular-maos.jpg", "/images/retrato.jpg"],
     paraQuem: "Empresas que já investem em anúncio e não sabem se está dando retorno, ou que querem começar do jeito certo.",
-    feedbacks: ["fb2"],
+    feedbacks: ["fb5", "fb6"],
   },
   {
     slug: "consultoria",
@@ -152,6 +152,31 @@ export const FEEDBACKS: Record<string, { q: string; c: string; print: string }> 
     q: "Ficou show os novos posts! Pessoas elogiando os novos posts do Instagram.",
     c: "Social media",
     print: "/images/feedback-4.jpg",
+  },
+  fb5: {
+    q: "Fechei uma reserva de 15 pessoas pra agosto que veio do anúncio. Está chegando mensagem.",
+    c: "Tráfego pago · Hotel São Tomé",
+    print: "/images/feedback-5.jpg",
+  },
+  fb6: {
+    q: "Deu pra fechar 3 reservas depois daquelas que falei pra Dani.",
+    c: "Tráfego pago · Hotel São Tomé",
+    print: "/images/feedback-6.jpg",
+  },
+  fb7: {
+    q: "O trabalho de vocês é nota 10. Recomendo sem medo pra quem quer qualidade e eficiência.",
+    c: "Cliente da Íntegra",
+    print: "/images/feedback-7.jpg",
+  },
+  fb8: {
+    q: "Todos da empresa são super atenciosos e prestativos. Já sou cliente há um ano e só tenho elogios!",
+    c: "Avaliação no Google · Kárita Littiery",
+    print: "/images/feedback-8.jpg",
+  },
+  fb9: {
+    q: "A Íntegra é uma parceira séria, comprometida e muito competente no que faz. É responsável pelo marketing da Futtura.",
+    c: "Avaliação no Google · Futtura",
+    print: "/images/feedback-9.jpg",
   },
 };
 

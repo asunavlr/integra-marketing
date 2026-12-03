@@ -36,6 +36,7 @@ const CLIENTES = [
   { nome: "Escola Pinguinho de Gente", seg: "Educação", img: "/images/cliente-pinguinho.jpg" },
   { nome: "Hotel São Tomé", seg: "Hotelaria", img: "/images/cliente-sao-tome.jpg" },
   { nome: "Ênfase Embalagens", seg: "Embalagens personalizadas", img: "/images/cliente-enfase.jpg" },
+  { nome: "Futtura Soluções Imobiliárias", seg: "Imobiliária", img: "/images/cliente-futtura.jpg" },
 ];
 
 // Título com letras que se espalham e convergem no scroll (skiper31),
