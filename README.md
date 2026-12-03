@@ -2,7 +2,7 @@
 
 Site institucional da **Íntegra Consultoria de Marketing**: manifesto, serviços, método, portfólio, planos, depoimentos e formulário de contato.
 
-**Produção:** https://integra-puce.vercel.app
+**Produção:** https://integra-marketing.vercel.app
 
 ## Stack
 
@@ -28,15 +28,13 @@ Sem variáveis de ambiente.
 | Rota  | Descrição |
 |-------|-----------|
 | `/`   | Versão principal do site |
-| `/v2` | Variação de layout (layout e CSS próprios em `src/app/v2`) |
 
 ## Estrutura
 
 ```
 src/
-  app/                 layout, home e versão /v2
-  components/          Hero, Manifesto, Servicos, Metodo, Portfolio, Planos,
-                       Depoimentos, CtaFinal, ModalContato, Flutuante, Nav
+  app/                 layout, home (page.tsx + home.css)
+  components/ui/       efeitos (troca de tema, links, fonte variável)
   lib/contato.ts       montagem da mensagem/link de contato
   lib/utils.ts         helper `cn`
 ```

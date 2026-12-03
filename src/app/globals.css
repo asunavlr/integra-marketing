@@ -52,7 +52,7 @@ body {
   margin: 0;
   background: var(--fundo);
   color: var(--tinta);
-  font-family: var(--fonte-corpo), system-ui, sans-serif;
+  font-family: var(--v2-corpo), system-ui, sans-serif;
   font-weight: 400;
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
@@ -70,7 +70,7 @@ button {
 h1,
 h2,
 h3 {
-  font-family: var(--fonte-display), Georgia, serif;
+  font-family: var(--v2-display), Georgia, serif;
   font-weight: 500;
   /* Serifa pede tracking quase neutro; o negativo forte era coisa da grotesca. */
   letter-spacing: -0.012em;
@@ -82,7 +82,7 @@ h3 {
 em {
   position: relative;
   display: inline-block;
-  font-family: var(--fonte-display), Georgia, serif;
+  font-family: var(--v2-display), Georgia, serif;
   font-style: italic;
   font-weight: inherit;
   color: inherit;
@@ -149,7 +149,7 @@ em::before {
 }
 
 .rotulo {
-  font-family: var(--fonte-corpo), sans-serif;
+  font-family: var(--v2-corpo), sans-serif;
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.22em;

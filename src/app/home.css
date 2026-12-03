@@ -50,11 +50,11 @@
   color-scheme: light;
 }
 .v2--claro .v2nav--on { background: rgba(244, 238, 225, 0.8); }
-.v2--claro .v2__grao { opacity: 0.045; }
+.v2--claro .v2__grao { opacity: 0.025; }
 
 .v2__grao {
-  position: fixed; inset: 0; z-index: 90; pointer-events: none; opacity: 0.05;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  position: fixed; inset: 0; z-index: 90; pointer-events: none; opacity: 0.03;
+  background-image: url("/grao.png"); background-size: 160px;
 }
 
 .v2 h1, .v2 h2, .v2 h3 {
@@ -247,15 +247,7 @@
 .v2h__selo span { font-size: 16px; }
 
 /* ---------- cortina de entrada ---------- */
-.v2intro {
-  position: fixed; inset: 0; z-index: 200;
-  background: #100e0b; display: grid; place-items: center;
-}
 /* A cortina é sempre preta, então o wordmark branco vale mesmo no tema claro. */
-.v2intro__marca { display: flex; align-items: center; gap: clamp(12px, 2vw, 22px); }
-.v2intro__marca .v2marca__simbolo { width: clamp(40px, 7vw, 72px); }
-.v2intro__marca .v2marca__nome { width: clamp(150px, 30vw, 300px); }
-.v2--claro .v2intro .v2marca__nome { filter: none; }
 
 /* ---------- seção base ---------- */
 .v2sec { padding: clamp(80px, 11vw, 160px) clamp(20px, 5vw, 60px); }
