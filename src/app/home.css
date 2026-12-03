@@ -619,3 +619,19 @@ button.v2serv__card { font: inherit; color: inherit; text-align: left; cursor: p
 
 /* foto da cirurgia: enquadra rostos e mãos, não as toucas */
 img[src*="captacao-cirurgia"] { object-position: center 68%; }
+
+/* ---------- Serviços: cartões só com texto; a foto aparece no hover ---------- */
+.v2serv__card { min-height: clamp(260px, 24vw, 320px) !important; display: flex !important; flex-direction: column; gap: 10px; overflow: hidden; }
+.v2serv__foto { position: absolute !important; inset: 0; margin: 0; height: auto; z-index: 0 !important; opacity: 0; transition: opacity .6s var(--curva); }
+.v2serv__foto::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(20,17,11,.88) 15%, rgba(20,17,11,.35)); }
+.v2serv__foto img { transform: scale(1.08); transition: transform 1.2s var(--curva); }
+.v2serv__n { display: block; margin-bottom: auto; padding-bottom: 28px; font-family: var(--v2-display), serif; font-size: clamp(44px, 5vw, 72px); letter-spacing: -0.02em; line-height: 1; color: var(--ouro); opacity: .55; transition: opacity .5s, color .5s; }
+.v2serv__card h3, .v2serv__card p, .v2serv__mais { transition: color .5s; }
+@media (hover: hover) {
+  .v2serv__card:hover .v2serv__foto { opacity: 1; }
+  .v2serv__card:hover .v2serv__foto img { transform: scale(1); }
+  .v2serv__card:hover h3 { color: #f4efe4; }
+  .v2serv__card:hover p { color: rgba(244,239,228,.82); }
+  .v2serv__card:hover .v2serv__n { opacity: 1; }
+}
+@media (hover: none) { .v2serv__foto { display: none !important; } }
