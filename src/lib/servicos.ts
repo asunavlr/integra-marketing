@@ -1,7 +1,7 @@
 /**
  * Conteúdo das páginas de serviço.
  *
- * DEMO: textos são de exemplo (depoimentos são reais). Trocar pelo material real da
+ * DEMO: textos são de exemplo. Depoimentos e o projeto Candy são reais. Trocar pelo material real da
  * Íntegra (escopo, fotos de trabalhos, números e feedbacks de clientes).
  */
 export type Servico = {
@@ -16,17 +16,18 @@ export type Servico = {
   etapas: [string, string][];
   galeria: string[];
   paraQuem: string;
-  fala: { q: string; a: string; c: string };
+  projetos?: { nome: string; desc: string; imgs: string[] }[];
+  feedbacks: string[];
 };
 
-export const SERVICOS: Servico[] = [
+const LISTA: Servico[] = [
   {
     slug: "identidade-visual",
     n: "01",
     t: "Identidade visual",
     d: "Marca, logo e um sistema visual que acompanha a empresa crescer.",
     lede: "Uma marca que parece do tamanho do seu trabalho. Do logo ao último detalhe da papelaria, tudo falando a mesma língua.",
-    capa: "/images/retrato.jpg",
+    capa: "/images/candy-placa.jpg",
     numeros: [["4 a 6", "semanas do briefing à entrega"], ["3", "rodadas de ajuste incluídas"], ["100%", "dos arquivos entregues editáveis"]],
     inclui: [
       ["Logo", "Versão principal, reduzida e símbolo, em cores e monocromática."],
@@ -40,21 +41,28 @@ export const SERVICOS: Servico[] = [
       ["Criação", "Desenho do logo e do sistema, com ajustes até ficar certo."],
       ["Entrega", "Arquivos finais, manual e as primeiras aplicações prontas."],
     ],
-    galeria: ["/images/retrato-close.jpg", "/images/instagram-tela.jpg", "/images/cadeira.jpg"],
+    galeria: ["/images/retrato-close.jpg", "/images/candy-sacola.jpg", "/images/cadeira.jpg"],
     paraQuem: "Empresas que cresceram mais rápido que a própria marca e hoje sentem que a imagem não acompanha a qualidade do serviço.",
-    fala: { q: "Confio muito no seu trabalho e tenho certeza de que vai ficar ainda mais lindo do que imagino. Seu talento é especial, está fazendo parte da realização de um sonho.", a: "Recebido pelo WhatsApp", c: "Cliente da Íntegra" },
+    feedbacks: ["fb1"],
+    projetos: [
+      {
+        nome: "Candy Doceria",
+        desc: "Logo, paleta e aplicações para uma doceria: placa de fachada e sacola.",
+        imgs: ["/images/candy-logo.jpg", "/images/candy-placa.jpg", "/images/candy-sacola.jpg", "/images/candy-cores.jpg"],
+      },
+    ],
   },
   {
-    slug: "conteudo",
+    slug: "captacao-conteudo",
     n: "02",
-    t: "Conteúdo",
-    d: "Linha editorial, captação e edição com constância e cuidado.",
+    t: "Captação e conteúdo",
+    d: "Gravação de vídeos, captação de conteúdo e edição, com constância e cuidado.",
     lede: "Constância sem perder a qualidade. Planejamento, gravação com celular, gimbal e drone, e edição pronta para postar.",
     capa: "/images/filmmaker.jpg",
     numeros: [["12+", "peças por mês no plano mensal"], ["1", "dia de captação por mês"], ["48h", "para os ajustes de edição"]],
     inclui: [
       ["Linha editorial", "Calendário do mês com temas, formatos e objetivos de cada post."],
-      ["Captação", "Gravação no seu espaço, com celular, gimbal e drone quando fizer sentido."],
+      ["Gravação de vídeos", "Captação no seu espaço, com celular, gimbal e drone quando fizer sentido."],
       ["Edição", "Reels, carrosséis e stories editados no padrão visual da marca."],
       ["Legendas", "Textos e chamadas escritos para gerar conversa e contato."],
     ],
@@ -66,7 +74,7 @@ export const SERVICOS: Servico[] = [
     ],
     galeria: ["/images/retrato-close.jpg", "/images/celular-maos.jpg", "/images/celular.jpg"],
     paraQuem: "Negócios que sabem que precisam aparecer, mas não têm tempo nem equipe para produzir toda semana.",
-    fala: { q: "Obrigada inclusive pela sua honestidade. Além do atendimento... encantada. Sou cliente, continuarei e indico.", a: "Recebido pelo WhatsApp", c: "Cliente de social media" },
+    feedbacks: ["fb3", "fb4"],
   },
   {
     slug: "trafego-pago",
@@ -90,7 +98,7 @@ export const SERVICOS: Servico[] = [
     ],
     galeria: ["/images/instagram-tela.jpg", "/images/celular-maos.jpg", "/images/retrato.jpg"],
     paraQuem: "Empresas que já investem em anúncio e não sabem se está dando retorno, ou que querem começar do jeito certo.",
-    fala: { q: "Perfeito. Ficou muito bom! Já vou indicar, com certeza.", a: "Recebido pelo WhatsApp", c: "Cliente da Íntegra" },
+    feedbacks: ["fb2"],
   },
   {
     slug: "consultoria",
@@ -114,6 +122,37 @@ export const SERVICOS: Servico[] = [
     ],
     galeria: ["/images/cadeira-close.jpg", "/images/retrato.jpg", "/images/filmmaker.jpg"],
     paraQuem: "Quem sente que faz muita coisa no marketing e não sabe o que realmente está funcionando.",
-    fala: { q: "Perfeito. Ficou muito bom! Já vou indicar, com certeza.", a: "Recebido pelo WhatsApp", c: "Cliente da Íntegra" },
+    feedbacks: ["fb2"],
   },
 ];
+
+// Ordem pelo que a Íntegra mais faz; a numeração acompanha a ordem.
+const ORDEM = ["captacao-conteudo", "trafego-pago", "consultoria", "identidade-visual"];
+export const SERVICOS: Servico[] = ORDEM.map((slug, i) => ({
+  ...LISTA.find((x) => x.slug === slug)!,
+  n: String(i + 1).padStart(2, "0"),
+}));
+
+// Feedbacks reais (prints do WhatsApp), ligados aos serviços por id.
+export const FEEDBACKS: Record<string, { q: string; c: string; print: string }> = {
+  fb1: {
+    q: "Confio muito no seu trabalho e tenho certeza de que vai ficar ainda mais lindo do que imagino. Seu talento é especial, está fazendo parte da realização de um sonho.",
+    c: "Identidade visual",
+    print: "/images/feedback-1.jpg",
+  },
+  fb2: {
+    q: "Perfeito. Ficou muito bom! Já vou indicar, com certeza.",
+    c: "Cliente da Íntegra",
+    print: "/images/feedback-2.jpg",
+  },
+  fb3: {
+    q: "Obrigada inclusive pela sua honestidade. Além do atendimento... encantada. Sou cliente, continuarei e indico.",
+    c: "Social media",
+    print: "/images/feedback-3.jpg",
+  },
+  fb4: {
+    q: "Ficou show os novos posts! Pessoas elogiando os novos posts do Instagram.",
+    c: "Social media",
+    print: "/images/feedback-4.jpg",
+  },
+};

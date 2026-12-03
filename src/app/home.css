@@ -230,9 +230,10 @@
   position: relative; z-index: 1;
   display: flex; flex-direction: column; align-items: flex-start; gap: clamp(16px, 2.6vh, 34px);
 }
-.v2h__t { font-size: clamp(44px, min(6.4vw, 10.5vh), 104px); line-height: 1; letter-spacing: -0.02em; color: var(--tinta); }
+.v2h__t { font-size: clamp(36px, min(4.4vw, 9vh), 78px); line-height: 1; letter-spacing: -0.02em; color: var(--tinta); }
 .v2h__linha { display: block; overflow: hidden; padding-bottom: 0.1em; }
-.v2h__linha > span { display: block; }
+.v2h__linha > span { display: block; white-space: nowrap; }
+@media (max-width: 560px) { .v2h__linha > span { white-space: normal; } }
 .v2h__sub { margin: 0; max-width: 46ch; font-size: 17px; line-height: 1.7; color: var(--tinta-fraca); }
 .v2h__acoes { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
 /* Botão principal em destaque: maior e com brilho dourado pulsando. */
@@ -339,6 +340,10 @@
 .v2serv__card:hover::before { opacity: 1; }
 .v2serv__card > * { position: relative; z-index: 1; }
 button.v2serv__card { font: inherit; color: inherit; text-align: left; cursor: pointer; }
+.v2serv__foto { display: block; margin: calc(-1 * clamp(28px, 3vw, 44px)) calc(-1 * clamp(28px, 3vw, 44px)) 18px; height: clamp(160px, 16vw, 230px); overflow: hidden; }
+.v2serv__foto img { width: 100%; height: 100%; object-fit: cover; object-position: center 30%; display: block; transition: transform 0.9s var(--curva); }
+.v2serv__card:hover .v2serv__foto img { transform: scale(1.05); }
+.v2serv__n { font-size: 12px; letter-spacing: 0.16em; color: var(--ouro); }
 .v2serv__mais {
   margin-top: auto; font-size: 13px; letter-spacing: 0.04em; color: var(--ouro);
   opacity: 0.75; transition: opacity 0.3s;
@@ -608,3 +613,6 @@ button.v2serv__card { font: inherit; color: inherit; text-align: left; cursor: p
 /* Sobre e Serviços colados: o bloco da foto já fecha a seção. */
 .v2sobre { padding-bottom: clamp(48px, 6vw, 80px); }
 .v2serv { padding-top: clamp(48px, 6vw, 80px); }
+.v2serv { padding-bottom: 0; }
+.v2port__cabeca { padding-top: clamp(64px, 7vw, 100px); }
+.v2serv__seta { z-index: 2 !important; box-sizing: content-box; padding: 8px; border-radius: 50%; background: var(--preto); opacity: 0.9 !important; }

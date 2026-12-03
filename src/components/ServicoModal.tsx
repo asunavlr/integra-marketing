@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, ArrowUpRight, X } from "lucide-react";
-import { SERVICOS } from "@/lib/servicos";
+import { FEEDBACKS, SERVICOS } from "@/lib/servicos";
 import { linkWhatsApp } from "@/lib/contato";
 import "./servico.css";
 
@@ -79,6 +79,22 @@ export function ServicoModal({ slug, onClose, onIr }: { slug: string | null; onC
               </dl>
             </div>
 
+            {s.projetos?.map((p) => (
+              <section className="sv__projeto" key={p.nome}>
+                <div className="sv__projeto-cabeca">
+                  <p className="sv__rot">Trabalho feito</p>
+                  <h2>{p.nome}</h2>
+                  <p>{p.desc}</p>
+                </div>
+                <div className="sv__projeto-grade">
+                  {p.imgs.map((src) => (
+                    /* eslint-disable-next-line @next/next/no-img-element */
+                    <img key={src} src={src} alt={`${p.nome}: ${s.t}`} loading="lazy" />
+                  ))}
+                </div>
+              </section>
+            ))}
+
             <div className="sv__galeria">
               {s.galeria.map((g) => (
                 /* eslint-disable-next-line @next/next/no-img-element */
@@ -100,10 +116,22 @@ export function ServicoModal({ slug, onClose, onIr }: { slug: string | null; onC
               <p className="sv__frase">{s.paraQuem}</p>
             </div>
 
-            <figure className="sv__fala">
-              <blockquote>“{s.fala.q}”</blockquote>
-              <figcaption><strong>{s.fala.a}</strong> · {s.fala.c}</figcaption>
-            </figure>
+<div className="sv__bloco">
+              <p className="sv__lado">O que os clientes dizem</p>
+              <div className="sv__feeds">
+                {s.feedbacks.map((id) => {
+                  const f = FEEDBACKS[id];
+                  return (
+                    <figure className="sv__feed" key={id}>
+                      <blockquote>“{f.q}”</blockquote>
+                      <figcaption>Recebido pelo WhatsApp · {f.c}</figcaption>
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={f.print} alt={`Print da conversa: ${f.q}`} loading="lazy" />
+                    </figure>
+                  );
+                })}
+              </div>
+            </div>
 
             <button className="sv__prox" onClick={() => onIr(prox.slug)}>
               <span><small>Próximo serviço</small>{prox.t}</span>

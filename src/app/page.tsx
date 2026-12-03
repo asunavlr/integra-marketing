@@ -12,35 +12,14 @@ import { INSTAGRAM, linkWhatsApp } from "@/lib/contato";
 import { createAnimation } from "@/components/ui/skiper-ui/skiper26";
 import { Link001 } from "@/components/ui/skiper-ui/skiper40";
 import { VariableFontHover } from "@/components/ui/variable-font-hover";
-import { SERVICOS } from "@/lib/servicos";
+import { FEEDBACKS, SERVICOS } from "@/lib/servicos";
 import { ServicoModal } from "@/components/ServicoModal";
 import "./home.css";
 
 gsap.registerPlugin(ScrollTrigger);
 
 // Feedbacks reais recebidos pelo WhatsApp. O print aparece no hover como prova.
-const FALAS = [
-  {
-    q: "Confio muito no seu trabalho e tenho certeza de que vai ficar ainda mais lindo do que imagino. Seu talento é especial, está fazendo parte da realização de um sonho.",
-    c: "Identidade visual",
-    print: "/images/feedback-1.jpg",
-  },
-  {
-    q: "Perfeito. Ficou muito bom! Já vou indicar, com certeza.",
-    c: "Cliente da Íntegra",
-    print: "/images/feedback-2.jpg",
-  },
-  {
-    q: "Obrigada inclusive pela sua honestidade. Além do atendimento... encantada. Sou cliente, continuarei e indico.",
-    c: "Social media",
-    print: "/images/feedback-3.jpg",
-  },
-  {
-    q: "Ficou show os novos posts! Pessoas elogiando os novos posts do Instagram.",
-    c: "Social media",
-    print: "/images/feedback-4.jpg",
-  },
-];
+const FALAS = Object.values(FEEDBACKS);
 
 // Parede de fotos estilo skiper30: 4 colunas, cada uma correndo numa
 // velocidade (múltiplo da altura da tela), com offset inicial próprio.
@@ -444,12 +423,13 @@ export default function V2() {
         <div className="v2h__texto">
           <p className="v2rot v2h__enter">Consultoria de marketing · desde 2024</p>
           <h1 className="v2h__t">
-            <span className="v2h__linha"><span>Presença de marca</span></span>
-            <span className="v2h__linha"><span>feita com <em>alma</em></span></span>
-            <span className="v2h__linha"><span>e resultado.</span></span>
+            <span className="v2h__linha"><span>Não basta ser bom.</span></span>
+            <span className="v2h__linha"><span>O mercado precisa</span></span>
+            <span className="v2h__linha"><span>saber que <em>você é bom.</em></span></span>
           </h1>
           <p className="v2h__sub v2h__enter">
-            Identidade visual, conteúdo e tráfego pago para marcas que precisam
+            Captação de conteúdo, gravação de vídeos, tráfego pago e identidade
+            visual para marcas que precisam
             parar de parecer amadoras, sem perder o que têm de humano.
           </p>
           <div className="v2h__acoes v2h__enter">
@@ -467,7 +447,7 @@ export default function V2() {
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/images/retrato.jpg" alt="" aria-hidden />
           </figure>
-          <div className="v2h__selo v2h__enter"><span aria-hidden>✳</span> Referência em<br />Identidade Visual</div>
+          <div className="v2h__selo v2h__enter"><span aria-hidden>✳</span> Vídeo, conteúdo<br />e tráfego pago</div>
         </div>
       </header>
 
@@ -475,10 +455,11 @@ export default function V2() {
       <section className="v2sec v2sobre" id="sobre">
         <p className="v2rot v2-reveal">Quem faz</p>
         <h2 className="v2big v2-reveal">
-          Não basta ser bom. <em>O mercado precisa saber que você é bom.</em>
+          A gente cuida da sua marca <em>como se fosse nossa.</em> Resultado
+          sem afeto não sustenta.
         </h2>
         <div className="v2sobre__grade">
-          {[["+50", "empresas atendidas"], ["Desde 2024", "de estrada"], ["3 frentes", "marca, conteúdo e mídia"]].map(([k, v]) => (
+          {[["+50", "empresas atendidas"], ["Desde 2024", "de estrada"], ["4 frentes", "vídeo, anúncio, consultoria e marca"]].map(([k, v]) => (
             <div className="v2stat v2-reveal" key={k}><strong>{k}</strong><span>{v}</span></div>
           ))}
         </div>
@@ -513,6 +494,11 @@ export default function V2() {
         <div className="v2serv__grade">
           {SERVICOS.map((s) => (
             <button type="button" className="v2serv__card v2-reveal" key={s.n} onClick={() => abrirServico(s.slug)}>
+              <span className="v2serv__foto" aria-hidden>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={s.capa} alt="" loading="lazy" />
+              </span>
+              <span className="v2serv__n">{s.n}</span>
               <h3>{s.t}</h3>
               <p>{s.d}</p>
               <span className="v2serv__mais">Ver detalhes</span>
