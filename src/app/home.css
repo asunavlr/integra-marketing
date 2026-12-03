@@ -656,3 +656,17 @@ img[src*="captacao-cirurgia"] { object-position: center 68%; }
 }
 @media (max-width: 760px) { .v2wall { background: transparent !important; box-shadow: none !important; } .v2wall::before, .v2wall::after { display: none !important; } }
 .v2wall__col img { background: var(--preto-2); }
+
+/* ---------- Clientes ---------- */
+.v2cli__grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: clamp(16px, 2vw, 24px); margin-top: clamp(32px, 4vw, 56px); }
+.v2cli__card { position: relative; margin: 0; overflow: hidden; border-radius: 18px; aspect-ratio: 3 / 4; background: var(--preto-2); }
+.v2cli__card img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 1s var(--curva); }
+.v2cli__card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(20,17,11,.92) 8%, rgba(20,17,11,0) 55%); }
+.v2cli__card figcaption { position: absolute; left: 22px; right: 22px; bottom: 20px; z-index: 1; color: #f4efe4; font-family: var(--v2-display), serif; font-size: clamp(22px, 2vw, 28px); line-height: 1.15; }
+.v2cli__card figcaption small { display: block; margin-bottom: 6px; font-family: inherit; font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: var(--ouro); }
+@media (hover: hover) { .v2cli__card:hover img { transform: scale(1.05); } }
+@media (max-width: 640px) {
+  .v2cli__grade { display: flex; overflow-x: auto; gap: 12px; margin-inline: -20px; padding: 0 20px 4px; scrollbar-width: none; }
+  .v2cli__grade::-webkit-scrollbar { display: none; }
+  .v2cli__card { flex: 0 0 72%; }
+}

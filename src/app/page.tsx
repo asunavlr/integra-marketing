@@ -31,6 +31,12 @@ const WALL = [
   { top: "-75%", mult: 3.0, imgs: ["/images/retrato-close.jpg", "/images/instagram-tela.jpg", "/images/celular.jpg"] },
 ];
 
+// Clientes atendidos: fachadas reais, para quem já reconhece a marca na rua.
+const CLIENTES = [
+  { nome: "Escola Pinguinho de Gente", seg: "Educação", img: "/images/cliente-pinguinho.jpg" },
+  { nome: "Hotel São Tomé", seg: "Hotelaria", img: "/images/cliente-sao-tome.jpg" },
+];
+
 // Título com letras que se espalham e convergem no scroll (skiper31),
 // dirigido por gsap ScrollTrigger.
 function Kinetic({ text, className }: { text: string; className?: string }) {
@@ -347,7 +353,7 @@ export default function V2() {
           <Image src="/integra-nome.png" alt="Íntegra" width={894} height={144} priority className="v2marca__nome" />
         </button>
         <div className="v2nav__links" id="v2-menu-mobile" onMouseLeave={() => setSubmenu(null)}>
-          {[["Sobre", "#sobre"], ["Serviços", "#servicos"], ["Portfólio", "#portfolio"], ["Depoimentos", "#depoimentos"], ["Contato", "#contato"]].map(([t, a]) => (
+          {[["Sobre", "#sobre"], ["Serviços", "#servicos"], ["Portfólio", "#portfolio"], ["Clientes", "#clientes"], ["Depoimentos", "#depoimentos"], ["Contato", "#contato"]].map(([t, a]) => (
             <button
               key={a}
               onMouseEnter={() => setSubmenu(SUBMENUS[t] ? t : null)}
@@ -525,6 +531,21 @@ export default function V2() {
         </div>
       </section>
 
+      {/* ---------- CLIENTES ---------- */}
+      <section className="v2sec v2cli" id="clientes">
+        <p className="v2rot v2-reveal">Clientes</p>
+        <h2 className="v2big v2-reveal">Marcas que você<br />já <em>conhece.</em></h2>
+        <div className="v2cli__grade">
+          {CLIENTES.map((c) => (
+            <figure className="v2cli__card v2-reveal" key={c.nome}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={c.img} alt={`Fachada: ${c.nome}`} loading="lazy" />
+              <figcaption><small>{c.seg}</small>{c.nome}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </section>
+
       {/* ---------- DEPOIMENTOS ---------- */}
       <section className="v2sec v2dep" id="depoimentos">
         <p className="v2rot v2-reveal">Quem confiou</p>
@@ -565,6 +586,7 @@ export default function V2() {
               <span className="v2ft__rot">Navegar</span>
               <button className="v2ft__link" onClick={() => ir("#servicos")}>Serviços</button>
               <button className="v2ft__link" onClick={() => ir("#portfolio")}>Portfólio</button>
+              <button className="v2ft__link" onClick={() => ir("#clientes")}>Clientes</button>
               <button className="v2ft__link" onClick={() => ir("#depoimentos")}>Depoimentos</button>
             </div>
           </div>
