@@ -642,11 +642,11 @@ img[src*="captacao-cirurgia"] { object-position: center 68%; }
 
 /* Portfólio no celular: faixa de fotos para arrastar, sem parallax */
 @media (max-width: 760px) {
-  .v2wall { display: flex !important; height: auto !important; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 8px 20px 4px !important; margin: 0 0 8px !important; min-height: 0 !important; scrollbar-width: none; mask-image: none !important; -webkit-mask-image: none !important; }
+  .v2wall { display: flex !important; height: auto !important; gap: 12px; overflow-x: auto; scroll-snap-type: none; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; touch-action: pan-x pan-y; padding: 8px 20px 4px !important; margin: 0 0 8px !important; min-height: 0 !important; scrollbar-width: none; mask-image: none !important; -webkit-mask-image: none !important; }
   .v2wall::-webkit-scrollbar { display: none; }
   .v2wall__col { display: contents !important; }
   .v2wall__col:nth-child(3), .v2wall__col:nth-child(4) { display: contents !important; }
-  .v2wall__col img { flex: 0 0 auto; width: 62vw !important; max-width: 280px; height: auto !important; aspect-ratio: 3 / 4; object-fit: cover; scroll-snap-align: center; border-radius: 16px; transform: none !important; }
+  .v2wall__col img { flex: 0 0 auto; width: 62vw !important; max-width: 280px; height: auto !important; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 16px; transform: none !important; }
 }
 
 /* Hero no celular: sem 3D, para a rolagem ficar lisa */
