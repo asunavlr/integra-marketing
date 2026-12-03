@@ -14,11 +14,11 @@ export function ServicoModal({ slug, onClose, onIr }: { slug: string | null; onC
   const caixa = useRef<HTMLDivElement>(null);
   // Três versões da página para comparar (A atual, B editorial, C bento).
   // Vem de ?estilo=b na URL ou da última escolha salva.
-  const [versao, setVersao] = useState("a");
+  const [versao, setVersao] = useState("b");
   useEffect(() => {
     let v = new URLSearchParams(location.search).get("estilo");
     if (!v) try { v = localStorage.getItem("integra-estilo"); } catch {}
-    if (v === "a" || v === "b" || v === "c") setVersao(v);
+    if (v === "b" || v === "c") setVersao(v);
   }, []);
   const escolher = (v: string) => {
     setVersao(v);
@@ -57,7 +57,7 @@ export function ServicoModal({ slug, onClose, onIr }: { slug: string | null; onC
             <p>Serviços / <span>{s.t}</span></p>
             <div className="sv__barra-dir">
               <div className="sv__versoes" role="group" aria-label="Versão da página">
-                {["a", "b", "c"].map((v) => (
+                {["b", "c"].map((v) => (
                   <button key={v} aria-pressed={versao === v} onClick={() => escolher(v)}>{v.toUpperCase()}</button>
                 ))}
               </div>

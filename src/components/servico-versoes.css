@@ -113,3 +113,26 @@
   .svc__b--fala { grid-template-columns: 1fr; }
   .svc__b--fala img { grid-column: 1; grid-row: auto; }
 }
+
+/* B com o topo da C: título centralizado e uma faixa de foto logo abaixo. */
+.svb .svb__titulo { font-size: clamp(52px, 8vw, 120px); color: var(--tinta); }
+.svb__faixa { overflow: hidden; height: clamp(240px, 42vh, 460px); border-radius: 24px; }
+.svb__faixa img { width: 100%; height: 100%; object-fit: cover; object-position: center 30%; display: block; }
+
+/* Feedback compacto: citação + print pequeno ao lado. */
+.svb__falas { display: grid; gap: 14px; margin-top: 18px; }
+.svb__falas figure {
+  margin: 0; display: grid; grid-template-columns: 1fr 120px; gap: 6px 20px; align-items: center;
+  padding: 18px 20px; border: 1px solid var(--linha); border-radius: 16px; background: var(--ouro-veu);
+}
+.svb__falas blockquote { margin: 0; font-family: var(--v2-display), serif; font-style: italic; font-size: 18px; line-height: 1.4; }
+.svb__falas figcaption { grid-column: 1; font-size: 12px; color: var(--tinta-fraca); }
+.svb__falas img { grid-column: 2; grid-row: 1 / span 2; width: 100%; border-radius: 10px; display: block; transition: transform 0.4s var(--curva); }
+.svb__falas img:hover { transform: scale(1.8); position: relative; z-index: 2; box-shadow: 0 20px 40px -16px rgba(0,0,0,.4); }
+
+/* C: feedback menor */
+.svc__b--fala { grid-template-columns: 1fr 120px; }
+.svc__mais { grid-template-columns: repeat(auto-fill, minmax(160px, 200px)); }
+@media (max-width: 860px) {
+  .svb__falas figure { grid-template-columns: 1fr 90px; }
+}

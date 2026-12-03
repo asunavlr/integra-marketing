@@ -53,21 +53,22 @@ export function VersaoB({ s }: { s: Servico }) {
   const capa = s.capaMosaico ? s.galeria[1] ?? s.galeria[0] : s.capa;
   return (
     <div className="svb">
-      <header className="svb__capa">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <motion.img src={capa} alt="" initial={{ scale: 1.12 }} animate={{ scale: 1 }} transition={{ duration: 1.4, ease: curva }} />
-        <div className="svb__capa-texto">
-          <motion.p className="svb__rot" initial={{ y: 16, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: 0.2, duration: 0.6 }}>
-            Serviço {s.n}
-          </motion.p>
-          <motion.h1 initial={{ y: 40, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: 0.3, duration: 0.8, ease: curva }}>
-            {s.t}
-          </motion.h1>
-          <motion.p className="svb__lede" initial={{ y: 20, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: 0.45, duration: 0.7 }}>
-            {s.lede}
-          </motion.p>
-        </div>
+      <header className="svc__topo">
+        <motion.p className="sv__rot" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.15 }}>
+          {s.n} · Serviço
+        </motion.p>
+        <motion.h1 className="svb__titulo" initial={{ y: 30, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: 0.2, duration: 0.8, ease: curva }}>
+          {s.t}
+        </motion.h1>
+        <motion.p className="svc__lede" initial={{ y: 16, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: 0.35, duration: 0.7 }}>
+          {s.lede}
+        </motion.p>
+        <Cta s={s} />
       </header>
+      <div className="svb__faixa">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <motion.img src={capa} alt="" initial={{ scale: 1.12, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ delay: 0.3, duration: 1.3, ease: curva }} />
+      </div>
 
       <div className="svb__grade">
         <aside className="svb__lado">
@@ -107,14 +108,15 @@ export function VersaoB({ s }: { s: Servico }) {
 
           <motion.section {...sobe}>
             <p className="sv__rot">O que os clientes dizem</p>
-            <div className="svb__prints">
+            <div className="svb__falas">
               {s.feedbacks.map((id) => {
                 const f = FEEDBACKS[id];
                 return (
                   <figure key={id}>
+                    <blockquote>“{f.q}”</blockquote>
+                    <figcaption>Recebido pelo WhatsApp · {f.c}</figcaption>
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={f.print} alt={`Print da conversa: ${f.q}`} loading="lazy" />
-                    <figcaption>“{f.q}”</figcaption>
                   </figure>
                 );
               })}
