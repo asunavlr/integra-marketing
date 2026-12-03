@@ -218,20 +218,7 @@ export default function V2() {
         // da tela, em velocidades diferentes (scrub). Só no desktop: no
         // celular as colunas são curtas demais e o deslocamento deixava a
         // parede vazia na maior parte do tempo — lá vira grade normal.
-        // No celular a parede é grade curta: o movimento é pequeno e em
-        // sentidos opostos, só para dar profundidade.
-        mmWall.add("(max-width: 760px)", () => {
-          gsap.utils.toArray<HTMLElement>(".v2wall__col").forEach((col, i) => {
-            gsap.fromTo(col, { y: i % 2 ? -46 : 46 }, {
-              y: i % 2 ? 46 : -46, ease: "none",
-              scrollTrigger: {
-                trigger: ".v2wall", start: "top bottom", end: "bottom top",
-                scrub: true, invalidateOnRefresh: true,
-              },
-            });
-          });
-        });
-
+        // No celular a parede vira uma faixa de arrastar, sem parallax.
         mmWall.add("(min-width: 761px)", () => {
           const H = () => window.innerHeight;
           gsap.utils.toArray<HTMLElement>(".v2wall__col").forEach((col) => {
