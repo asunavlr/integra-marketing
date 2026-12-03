@@ -648,3 +648,9 @@ img[src*="captacao-cirurgia"] { object-position: center 68%; }
   .v2wall__col:nth-child(3), .v2wall__col:nth-child(4) { display: contents !important; }
   .v2wall__col img { flex: 0 0 auto; width: 62vw !important; max-width: 280px; height: auto !important; aspect-ratio: 3 / 4; object-fit: cover; scroll-snap-align: center; border-radius: 16px; transform: none !important; }
 }
+
+/* Hero no celular: sem 3D, para a rolagem ficar lisa */
+@media (max-width: 760px) {
+  .v2h { perspective: none !important; }
+  .v2h__mid { transform-style: flat !important; will-change: auto !important; }
+}

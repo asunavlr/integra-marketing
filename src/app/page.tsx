@@ -147,17 +147,19 @@ export default function V2() {
           .from(".v2h__enter", { y: 24, opacity: 0, duration: 0.7, stagger: 0.1 }, "-=0.5")
           .from(".v2h__foto", { y: 46, opacity: 0, scale: 0.94, duration: 1, stagger: 0.14 }, "-=0.9");
 
-        // Profundidade tipo câmera 3D: cada plano num Z diferente.
-        gsap.set(".v2h__foto--a", { rotate: -3, z: -60 });
-        gsap.set(".v2h__foto--b", { rotate: 4, z: 60 });
-        gsap.set(".v2h__selo", { z: 100 });
+        // Profundidade 3D e parallax de scroll só no desktop: no celular
+        // o scrub em 3D travava a rolagem.
+        const desktop = matchMedia("(min-width: 761px)").matches;
+        gsap.set(".v2h__foto--a", desktop ? { rotate: -3, z: -60 } : { rotate: -3 });
+        gsap.set(".v2h__foto--b", desktop ? { rotate: 4, z: 60 } : { rotate: 4 });
+        if (desktop) gsap.set(".v2h__selo", { z: 100 });
 
         // 3) Parallax das fotos do hero conforme rola (scrub).
-        gsap.to(".v2h__foto--a", {
+        if (desktop) gsap.to(".v2h__foto--a", {
           yPercent: -12, ease: "none",
           scrollTrigger: { trigger: ".v2h", start: "top top", end: "bottom top", scrub: true },
         });
-        gsap.to(".v2h__foto--b", {
+        if (desktop) gsap.to(".v2h__foto--b", {
           yPercent: 16, ease: "none",
           scrollTrigger: { trigger: ".v2h", start: "top top", end: "bottom top", scrub: true },
         });
