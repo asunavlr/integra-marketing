@@ -141,6 +141,24 @@
 .v2nav__marca .v2marca__simbolo { width: 26px; }
 .v2nav__marca .v2marca__nome { width: 106px; }
 .v2nav__links { display: flex; gap: 4px; }
+.v2sub {
+  position: absolute; top: calc(100% - 6px); left: 50%; translate: -50% 0;
+  width: min(440px, 90vw); padding: 16px 12px 12px;
+  border: 1px solid var(--linha); border-radius: 18px;
+  background: var(--preto); box-shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.35);
+}
+.v2sub::before { content: ""; position: absolute; inset: -24px 0 100% 0; }
+.v2sub__rot { margin: 0 12px 6px; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ouro); }
+.v2sub ul { list-style: none; margin: 0; padding: 0; }
+.v2sub button {
+  display: flex; flex-direction: column; gap: 2px; width: 100%;
+  padding: 10px 12px; border: 0; border-radius: 12px; background: none;
+  color: var(--tinta); text-align: left; cursor: pointer; transition: background 0.2s;
+}
+.v2sub button:hover, .v2sub button:focus-visible { background: var(--ouro-veu); outline: none; }
+.v2sub strong { font-family: var(--v2-display), serif; font-weight: 500; font-size: 17px; }
+.v2sub span { font-size: 13px; color: var(--tinta-fraca); line-height: 1.4; }
+@media (max-width: 860px) { .v2sub { display: none; } }
 /* Cor por token: escura no tema claro, clara no escuro — sempre legível. */
 .v2nav__links button {
   position: relative; border: 0; background: none; color: var(--tinta-fraca);
@@ -263,6 +281,29 @@
   color: var(--ouro);
 }
 .v2stat span { font-size: 14px; color: var(--tinta-fraca); }
+
+.v2pessoa {
+  display: grid; grid-template-columns: 0.8fr 1fr; align-items: center;
+  gap: clamp(32px, 6vw, 96px); margin-top: clamp(64px, 8vw, 120px);
+}
+.v2pessoa__foto { margin: 0; overflow: hidden; border-radius: 20px; }
+.v2pessoa__foto img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block; }
+.v2pessoa__texto { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; }
+.v2pessoa__frase {
+  margin: 0; font-family: var(--v2-display), serif; font-size: clamp(24px, 2.6vw, 36px);
+  line-height: 1.3; color: var(--tinta);
+}
+.v2pessoa__lista { list-style: none; margin: 0; padding: 0; width: 100%; border-top: 1px solid var(--linha); }
+.v2pessoa__lista li {
+  display: grid; grid-template-columns: 120px 1fr; gap: 16px;
+  padding: 16px 0; border-bottom: 1px solid var(--linha); font-size: 15px;
+}
+.v2pessoa__lista strong { font-weight: 600; }
+.v2pessoa__lista span { color: var(--tinta-fraca); line-height: 1.6; }
+@media (max-width: 860px) {
+  .v2pessoa { grid-template-columns: 1fr; }
+  .v2pessoa__foto img { aspect-ratio: 4 / 3; object-position: center 30%; }
+}
 
 /* ---------- serviços (cards) ---------- */
 .v2serv__cabeca { margin-bottom: clamp(40px, 5vw, 72px); }

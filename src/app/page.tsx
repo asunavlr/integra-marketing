@@ -6,6 +6,7 @@ import { flushSync } from "react-dom";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
+import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight, ArrowRight, Sun, Moon, Menu, X } from "lucide-react";
 import { EMAIL, INSTAGRAM, linkWhatsApp } from "@/lib/contato";
 import { createAnimation } from "@/components/ui/skiper-ui/skiper26";
@@ -57,6 +58,7 @@ export default function V2() {
   const [claro, setClaro] = useState(true);
   const [menuAberto, setMenuAberto] = useState(false);
   const [servico, setServico] = useState<string | null>(null);
+  const [submenu, setSubmenu] = useState<string | null>(null);
 
   // Detalhe do serviço vive no hash (#servico/<slug>): dá para compartilhar o
   // link e o botão voltar do navegador fecha a página.
@@ -77,6 +79,15 @@ export default function V2() {
   }, [servico]);
 
   const abrirServico = (slug: string) => { location.hash = `servico/${slug}`; };
+  // Submenus do hover na navbar (desktop), no espírito do portfólio.
+  const SUBMENUS: Record<string, [string, string, () => void][]> = {
+    "Serviços": SERVICOS.map((x) => [x.t, x.d, () => abrirServico(x.slug)] as [string, string, () => void]),
+    Contato: [
+      ["WhatsApp", "Resposta rápida, direto com a gente", () => open(linkWhatsApp("Olá! Vim pelo site e quero falar sobre um projeto."), "_blank")],
+      ["Instagram", "@integra.marketing", () => open(INSTAGRAM, "_blank")],
+      ["E-mail", EMAIL, () => open(`mailto:${EMAIL}`)],
+    ],
+  };
   const fecharServico = () => {
     history.pushState(null, "", location.pathname + location.search);
     setServico(null);
@@ -285,7 +296,7 @@ export default function V2() {
     if (lenisRef.current) lenisRef.current.scrollTo(alvo, { duration: 1.2 });
     else alvo.scrollIntoView({ behavior: "smooth" });
   };
-  const contato = () => open(`mailto:${EMAIL}`);
+  const contato = () => open(linkWhatsApp("Olá! Vim pelo site e quero falar sobre um projeto."), "_blank");
 
   // Troca de tema com o efeito do skiper26 (View Transitions API).
   const trocarTema = () => {
@@ -332,11 +343,14 @@ export default function V2() {
           <Image src="/integra-logo.png" alt="" width={28} height={30} priority className="v2marca__simbolo" />
           <Image src="/integra-nome.png" alt="Íntegra" width={894} height={144} priority className="v2marca__nome" />
         </button>
-        <div className="v2nav__links" id="v2-menu-mobile">
+        <div className="v2nav__links" id="v2-menu-mobile" onMouseLeave={() => setSubmenu(null)}>
           {[["Sobre", "#sobre"], ["Serviços", "#servicos"], ["Portfólio", "#portfolio"], ["Depoimentos", "#depoimentos"], ["Contato", "#contato"]].map(([t, a]) => (
             <button
               key={a}
+              onMouseEnter={() => setSubmenu(SUBMENUS[t] ? t : null)}
+              onFocus={() => setSubmenu(SUBMENUS[t] ? t : null)}
               onClick={() => {
+                setSubmenu(null);
                 ir(a);
                 setMenuAberto(false);
               }}
@@ -354,6 +368,31 @@ export default function V2() {
             </button>
           ))}
         </div>
+        <AnimatePresence>
+          {submenu && !menuAberto && (
+            <motion.div
+              key={submenu}
+              className="v2sub"
+              onMouseEnter={() => setSubmenu(submenu)}
+              onMouseLeave={() => setSubmenu(null)}
+              initial={{ opacity: 0, y: -6 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -6 }}
+              transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
+            >
+              <p className="v2sub__rot">{submenu}</p>
+              <ul>
+                {SUBMENUS[submenu].map(([t, d, acao]) => (
+                  <li key={t}>
+                    <button onClick={() => { setSubmenu(null); acao(); }}>
+                      <strong>{t}</strong><span>{d}</span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </motion.div>
+          )}
+        </AnimatePresence>
         <div className="v2nav__acoes">
           <button className="v2tema" onClick={trocarTema}
             aria-label={claro ? "Ativar tema escuro" : "Ativar tema claro"} aria-pressed={claro}>
@@ -415,6 +454,26 @@ export default function V2() {
           {[["+120", "marcas atendidas"], ["Desde 2024", "de estrada"], ["3 frentes", "marca, conteúdo e mídia"]].map(([k, v]) => (
             <div className="v2stat v2-reveal" key={k}><strong>{k}</strong><span>{v}</span></div>
           ))}
+        </div>
+
+        <div className="v2pessoa">
+          <figure className="v2pessoa__foto v2-reveal">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/images/cadeira-close.jpg" alt="Fundadora da Íntegra" loading="lazy" />
+          </figure>
+          <div className="v2pessoa__texto">
+            <p className="v2rot v2-reveal">Por trás da Íntegra</p>
+            <p className="v2pessoa__frase v2-reveal">
+              Atendimento direto com quem cria. Sem fila de agência, sem
+              repassar o seu projeto para alguém que nunca falou com você.
+            </p>
+            <ul className="v2pessoa__lista v2-reveal">
+              <li><strong>Perto</strong><span>Conversa pelo WhatsApp, sem intermediário.</span></li>
+              <li><strong>Inteiro</strong><span>Marca, conteúdo e anúncio pensados juntos.</span></li>
+              <li><strong>Claro</strong><span>Escopo e valor fechados antes de começar.</span></li>
+            </ul>
+            <button className="v2ghost v2-reveal" onClick={() => ir("#servicos")}>Ver os serviços</button>
+          </div>
         </div>
       </section>
 
