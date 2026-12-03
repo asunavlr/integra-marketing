@@ -56,7 +56,7 @@ const LISTA: Servico[] = [
     t: "Captação e conteúdo",
     d: "Gravação de vídeos, captação de conteúdo e edição, com constância e cuidado.",
     lede: "Constância sem perder a qualidade. Planejamento, gravação com celular, gimbal e drone, e edição pronta para postar.",
-    capa: "/images/filmmaker.jpg",
+    capa: "/images/captacao-cirurgia.jpg",
     numeros: [["12+", "peças por mês no plano mensal"], ["1", "dia de captação por mês"], ["48h", "para os ajustes de edição"]],
     inclui: [
       ["Linha editorial", "Calendário do mês com temas, formatos e objetivos de cada post."],
@@ -70,7 +70,7 @@ const LISTA: Servico[] = [
       ["Edição", "Peças editadas e enviadas para aprovação."],
       ["Publicação", "Agendamento e acompanhamento do que performou melhor."],
     ],
-    galeria: ["/images/retrato-close.jpg", "/images/celular-maos.jpg", "/images/celular.jpg"],
+    galeria: ["/images/filmmaker.jpg", "/images/celular-maos.jpg", "/images/celular.jpg"],
     paraQuem: "Negócios que sabem que precisam aparecer, mas não têm tempo nem equipe para produzir toda semana.",
     feedbacks: ["fb3", "fb4"],
   },
