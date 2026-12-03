@@ -1,0 +1,100 @@
+/* Página de detalhe do serviço: tela cheia, rolagem própria, mesmos tokens da home. */
+.sv {
+  position: fixed; inset: 0; z-index: 80;
+  overflow-y: auto; overscroll-behavior: contain;
+  background: var(--preto); color: var(--tinta);
+}
+.sv__barra, .sv__corpo { width: min(1180px, 100% - 32px); margin-inline: auto; }
+.sv__barra {
+  position: sticky; top: 0; z-index: 2;
+  display: flex; align-items: center; justify-content: space-between;
+  height: 76px;
+  background: color-mix(in srgb, var(--preto) 88%, transparent);
+  backdrop-filter: blur(10px);
+}
+.sv__barra p { margin: 0; font-size: 13px; color: var(--tinta-fraca); }
+.sv__barra p span { color: var(--tinta); }
+.sv__barra button {
+  display: grid; place-items: center; width: 36px; height: 36px;
+  border: 1px solid var(--linha); border-radius: 50%;
+  background: transparent; color: var(--tinta); cursor: pointer;
+  transition: border-color 0.3s, transform 0.3s var(--curva);
+}
+.sv__barra button:hover { border-color: var(--ouro-borda); transform: rotate(90deg); }
+
+.sv__corpo { padding-bottom: 96px; }
+.sv__topo {
+  display: grid; gap: clamp(28px, 5vw, 64px); align-items: center;
+  grid-template-columns: 1fr 1fr; padding-top: clamp(16px, 4vw, 48px);
+}
+.sv__rot { margin: 0; font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ouro); }
+.sv h1 {
+  margin: 14px 0 0; font-family: var(--v2-display), serif; font-weight: 400;
+  font-size: clamp(44px, 6vw, 80px); line-height: 1.02; letter-spacing: -0.02em;
+}
+.sv__lede { margin: 20px 0 28px; font-size: clamp(16px, 1.5vw, 19px); line-height: 1.65; color: var(--tinta-fraca); max-width: 46ch; }
+.sv__capa { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 18px; display: block; }
+
+.sv__numeros {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+  margin-top: clamp(40px, 5vw, 64px); padding-bottom: clamp(32px, 4vw, 48px);
+  border-bottom: 1px solid var(--linha);
+}
+.sv__numeros strong { display: block; font-family: var(--v2-display), serif; font-weight: 400; font-size: clamp(28px, 3vw, 40px); line-height: 1; }
+.sv__numeros span { display: block; margin-top: 8px; font-size: 13px; color: var(--tinta-fraca); }
+
+.sv__bloco {
+  display: grid; grid-template-columns: 220px 1fr; gap: 32px;
+  margin-top: clamp(48px, 6vw, 80px);
+}
+.sv__lado { margin: 0; font-size: 13px; color: var(--tinta-fraca); }
+.sv__lista { margin: 0; border-top: 1px solid var(--linha); max-width: 760px; }
+.sv__lista div {
+  display: grid; grid-template-columns: 190px 1fr; gap: 24px;
+  padding: 18px 0; border-bottom: 1px solid var(--linha);
+}
+.sv__lista dt { font-weight: 600; font-size: 15px; }
+.sv__lista dd { margin: 0; font-size: 15px; line-height: 1.65; color: var(--tinta-fraca); }
+
+.sv__galeria {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px;
+  margin-top: clamp(48px, 6vw, 80px);
+}
+.sv__galeria img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 14px; display: block; }
+
+.sv__etapas { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px 40px; max-width: 760px; }
+.sv__etapas span { font-size: 12px; color: var(--ouro); letter-spacing: 0.12em; }
+.sv__etapas h3 { margin: 6px 0 6px; font-family: var(--v2-display), serif; font-weight: 500; font-size: 22px; }
+.sv__etapas p { margin: 0; font-size: 15px; line-height: 1.6; color: var(--tinta-fraca); }
+
+.sv__frase { margin: 0; max-width: 760px; font-family: var(--v2-display), serif; font-size: clamp(22px, 2.4vw, 30px); line-height: 1.35; }
+
+.sv__fala {
+  margin: clamp(48px, 6vw, 80px) 0 0; padding: clamp(28px, 4vw, 48px);
+  border: 1px solid var(--linha); border-radius: 18px; background: var(--ouro-veu);
+}
+.sv__fala blockquote { margin: 0; font-family: var(--v2-display), serif; font-style: italic; font-size: clamp(22px, 2.6vw, 34px); line-height: 1.3; }
+.sv__fala figcaption { margin-top: 18px; font-size: 14px; color: var(--tinta-fraca); }
+.sv__fala strong { color: var(--tinta); font-weight: 600; }
+
+.sv__prox {
+  display: flex; width: 100%; align-items: center; justify-content: space-between;
+  margin-top: clamp(56px, 7vw, 96px); padding: 28px 0 0;
+  border: 0; border-top: 1px solid var(--linha); background: none;
+  color: var(--tinta); text-align: left; cursor: pointer;
+}
+.sv__prox small { display: block; font-size: 13px; color: var(--tinta-fraca); }
+.sv__prox span { font-family: var(--v2-display), serif; font-size: clamp(28px, 3.4vw, 40px); }
+.sv__prox svg { transition: transform 0.35s var(--curva); }
+.sv__prox:hover svg { transform: translate(4px, -4px); }
+
+@media (max-width: 860px) {
+  .sv__topo { grid-template-columns: 1fr; }
+  .sv__capa { aspect-ratio: 4 / 3; }
+  .sv__bloco { grid-template-columns: 1fr; gap: 16px; }
+  .sv__lista div { grid-template-columns: 1fr; gap: 4px; }
+  .sv__numeros { grid-template-columns: 1fr 1fr; }
+  .sv__galeria { grid-template-columns: 1fr 1fr; }
+  .sv__galeria img:nth-child(3) { display: none; }
+  .sv__etapas { grid-template-columns: 1fr; }
+}

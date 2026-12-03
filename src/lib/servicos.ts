@@ -1,0 +1,119 @@
+/**
+ * Conteúdo das páginas de serviço.
+ *
+ * DEMO: textos e depoimentos são de exemplo. Trocar pelo material real da
+ * Íntegra (escopo, fotos de trabalhos, números e feedbacks de clientes).
+ */
+export type Servico = {
+  slug: string;
+  n: string;
+  t: string;
+  d: string;
+  lede: string;
+  capa: string;
+  numeros: [string, string][];
+  inclui: [string, string][];
+  etapas: [string, string][];
+  galeria: string[];
+  paraQuem: string;
+  fala: { q: string; a: string; c: string };
+};
+
+export const SERVICOS: Servico[] = [
+  {
+    slug: "identidade-visual",
+    n: "01",
+    t: "Identidade visual",
+    d: "Marca, logo e um sistema visual que acompanha a empresa crescer.",
+    lede: "Uma marca que parece do tamanho do seu trabalho. Do logo ao último detalhe da papelaria, tudo falando a mesma língua.",
+    capa: "/images/retrato.jpg",
+    numeros: [["4 a 6", "semanas do briefing à entrega"], ["3", "rodadas de ajuste incluídas"], ["100%", "dos arquivos entregues editáveis"]],
+    inclui: [
+      ["Logo", "Versão principal, reduzida e símbolo, em cores e monocromática."],
+      ["Paleta e tipografia", "Cores e fontes escolhidas para a marca ser reconhecida de longe."],
+      ["Manual da marca", "Um guia simples de como usar, para qualquer fornecedor aplicar certo."],
+      ["Aplicações", "Cartão, assinatura de e-mail, perfil e destaques do Instagram."],
+    ],
+    etapas: [
+      ["Imersão", "Conversa sobre o negócio, o público e onde a marca quer chegar."],
+      ["Direção", "Referências e caminhos visuais para escolher juntos."],
+      ["Criação", "Desenho do logo e do sistema, com ajustes até ficar certo."],
+      ["Entrega", "Arquivos finais, manual e as primeiras aplicações prontas."],
+    ],
+    galeria: ["/images/retrato-close.jpg", "/images/instagram-tela.jpg", "/images/cadeira.jpg"],
+    paraQuem: "Empresas que cresceram mais rápido que a própria marca e hoje sentem que a imagem não acompanha a qualidade do serviço.",
+    fala: { q: "Paramos de parecer amadores da noite para o dia. A marca ficou do tamanho do trabalho.", a: "Marina Alves", c: "Clínica Corpo & Mente" },
+  },
+  {
+    slug: "conteudo",
+    n: "02",
+    t: "Conteúdo",
+    d: "Linha editorial, captação e edição com constância e cuidado.",
+    lede: "Constância sem perder a qualidade. Planejamento, gravação com celular, gimbal e drone, e edição pronta para postar.",
+    capa: "/images/filmmaker.jpg",
+    numeros: [["12+", "peças por mês no plano mensal"], ["1", "dia de captação por mês"], ["48h", "para os ajustes de edição"]],
+    inclui: [
+      ["Linha editorial", "Calendário do mês com temas, formatos e objetivos de cada post."],
+      ["Captação", "Gravação no seu espaço, com celular, gimbal e drone quando fizer sentido."],
+      ["Edição", "Reels, carrosséis e stories editados no padrão visual da marca."],
+      ["Legendas", "Textos e chamadas escritos para gerar conversa e contato."],
+    ],
+    etapas: [
+      ["Planejamento", "Reunião mensal para alinhar pauta e datas importantes."],
+      ["Gravação", "Um dia de captação com roteiro em mãos."],
+      ["Edição", "Peças editadas e enviadas para aprovação."],
+      ["Publicação", "Agendamento e acompanhamento do que performou melhor."],
+    ],
+    galeria: ["/images/retrato-close.jpg", "/images/celular-maos.jpg", "/images/celular.jpg"],
+    paraQuem: "Negócios que sabem que precisam aparecer, mas não têm tempo nem equipe para produzir toda semana.",
+    fala: { q: "Constância que a gente nunca tinha tido. O conteúdo passou a trabalhar sozinho.", a: "Rafael Lima", c: "Ateliê Lima" },
+  },
+  {
+    slug: "trafego-pago",
+    n: "03",
+    t: "Tráfego pago",
+    d: "Campanhas guiadas por resultado, medidas de perto.",
+    lede: "Anúncio com número, não com achismo. Campanhas no Instagram, Facebook e Google, acompanhadas toda semana.",
+    capa: "/images/instagram.jpg",
+    numeros: [["Semanal", "acompanhamento das campanhas"], ["Mensal", "relatório com o que funcionou"], ["0", "fidelidade obrigatória"]],
+    inclui: [
+      ["Estratégia", "Objetivo, público e verba definidos antes do primeiro anúncio."],
+      ["Criativos", "Peças e textos pensados para cada etapa do funil."],
+      ["Gestão", "Ajustes de público, lance e orçamento ao longo do mês."],
+      ["Relatório", "Resultado explicado em linguagem simples, sem jargão."],
+    ],
+    etapas: [
+      ["Diagnóstico", "Olhamos o que já foi feito e onde está o dinheiro perdido."],
+      ["Montagem", "Configuração das contas, pixel e primeiras campanhas."],
+      ["Otimização", "Testes e ajustes semanais com base nos números."],
+      ["Escala", "Mais verba onde o retorno se provou."],
+    ],
+    galeria: ["/images/instagram-tela.jpg", "/images/celular-maos.jpg", "/images/retrato.jpg"],
+    paraQuem: "Empresas que já investem em anúncio e não sabem se está dando retorno, ou que querem começar do jeito certo.",
+    fala: { q: "Tráfego pago que finalmente fez sentido: com número e não com achismo.", a: "Bianca Souza", c: "Souza Odontologia" },
+  },
+  {
+    slug: "consultoria",
+    n: "04",
+    t: "Consultoria",
+    d: "Diagnóstico honesto e um plano com escopo e valor fechados.",
+    lede: "Um olhar de fora sobre o seu marketing. Diagnóstico honesto e um plano claro do que fazer primeiro.",
+    capa: "/images/cadeira.jpg",
+    numeros: [["1", "encontro de diagnóstico"], ["30 dias", "de plano de ação"], ["Fechado", "escopo e valor desde o início"]],
+    inclui: [
+      ["Diagnóstico", "Análise da marca, das redes, do site e dos anúncios."],
+      ["Plano de ação", "Prioridades dos próximos 30 dias, em ordem."],
+      ["Encontro de retorno", "Conversa para tirar dúvidas e ajustar o caminho."],
+      ["Indicação", "Quando faz sentido, quais serviços contratar e quais não."],
+    ],
+    etapas: [
+      ["Conversa", "Entendemos o momento da empresa e o objetivo."],
+      ["Análise", "Levantamento de tudo que já existe."],
+      ["Plano", "Entrega do diagnóstico e das prioridades."],
+      ["Retorno", "Acompanhamento para ver o plano andar."],
+    ],
+    galeria: ["/images/cadeira-close.jpg", "/images/retrato.jpg", "/images/filmmaker.jpg"],
+    paraQuem: "Quem sente que faz muita coisa no marketing e não sabe o que realmente está funcionando.",
+    fala: { q: "Saímos da reunião sabendo exatamente o que fazer na segunda-feira.", a: "Cliente exemplo", c: "Depoimento de demonstração" },
+  },
+];

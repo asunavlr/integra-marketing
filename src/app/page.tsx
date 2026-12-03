@@ -11,16 +11,11 @@ import { EMAIL, INSTAGRAM, linkWhatsApp } from "@/lib/contato";
 import { createAnimation } from "@/components/ui/skiper-ui/skiper26";
 import { Link001 } from "@/components/ui/skiper-ui/skiper40";
 import { VariableFontHover } from "@/components/ui/variable-font-hover";
+import { SERVICOS } from "@/lib/servicos";
+import { ServicoModal } from "@/components/ServicoModal";
 import "./home.css";
 
 gsap.registerPlugin(ScrollTrigger);
-
-const SERVICOS = [
-  { n: "01", t: "Identidade visual", d: "Marca, logo e um sistema visual que acompanha a empresa crescer." },
-  { n: "02", t: "Conteúdo", d: "Linha editorial, captação e edição com constância e cuidado." },
-  { n: "03", t: "Tráfego pago", d: "Campanhas guiadas por resultado, medidas de perto." },
-  { n: "04", t: "Consultoria", d: "Diagnóstico honesto e um plano com escopo e valor fechados." },
-];
 
 const FALAS = [
   { q: "Paramos de parecer amadores da noite para o dia. A marca ficou do tamanho do trabalho.", a: "Marina Alves", c: "Clínica Corpo & Mente" },
@@ -61,6 +56,31 @@ export default function V2() {
   const [secao, setSecao] = useState("");
   const [claro, setClaro] = useState(true);
   const [menuAberto, setMenuAberto] = useState(false);
+  const [servico, setServico] = useState<string | null>(null);
+
+  // Detalhe do serviço vive no hash (#servico/<slug>): dá para compartilhar o
+  // link e o botão voltar do navegador fecha a página.
+  useEffect(() => {
+    const ler = () => {
+      const m = location.hash.match(/^#servico\/(.+)$/);
+      setServico(m ? m[1] : null);
+    };
+    ler();
+    addEventListener("hashchange", ler);
+    return () => removeEventListener("hashchange", ler);
+  }, []);
+
+  useEffect(() => {
+    const l = lenisRef.current;
+    if (servico) l?.stop(); else l?.start();
+    document.documentElement.style.overflow = servico ? "hidden" : "";
+  }, [servico]);
+
+  const abrirServico = (slug: string) => { location.hash = `servico/${slug}`; };
+  const fecharServico = () => {
+    history.pushState(null, "", location.pathname + location.search);
+    setServico(null);
+  };
   const raiz = useRef<HTMLDivElement>(null);
   const lenisRef = useRef<Lenis | null>(null);
 
@@ -291,6 +311,7 @@ export default function V2() {
   return (
     <div className={`v2 ${claro ? "v2--claro" : ""}`} ref={raiz}>
       <div className="v2__grao" aria-hidden />
+      <ServicoModal slug={servico} onClose={fecharServico} onIr={abrirServico} />
 
       {/* CTA flutuante do WhatsApp. */}
       <a
@@ -405,11 +426,12 @@ export default function V2() {
         </div>
         <div className="v2serv__grade">
           {SERVICOS.map((s) => (
-            <article className="v2serv__card v2-reveal" key={s.n}>
+            <button type="button" className="v2serv__card v2-reveal" key={s.n} onClick={() => abrirServico(s.slug)}>
               <h3>{s.t}</h3>
               <p>{s.d}</p>
+              <span className="v2serv__mais">Ver detalhes</span>
               <ArrowUpRight className="v2serv__seta" size={20} />
-            </article>
+            </button>
           ))}
         </div>
       </section>
