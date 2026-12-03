@@ -137,3 +137,4 @@
   .sv__galeria img:nth-child(3) { display: none; }
   .sv__etapas { grid-template-columns: 1fr; }
 }
+.sv__galeria img[src*="rancho-logo"] { object-fit: contain; background: #efdcb0; }
