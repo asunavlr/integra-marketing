@@ -61,7 +61,22 @@ export function ServicoModal({ slug, onClose, onIr }: { slug: string | null; onC
                 </a>
               </header>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={s.capaInteira ?? s.capa} alt="" className={`sv__capa ${s.capaInteira ? "sv__capa--inteira" : ""}`} />
+              {s.capaMosaico ? (
+                <div className="sv__mosaico">
+                  {s.capaMosaico.map((src, j) => (
+                    <motion.img
+                      key={src}
+                      src={src}
+                      alt=""
+                      initial={{ opacity: 0, scale: 0.94 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      transition={{ delay: 0.15 + j * 0.08, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+                    />
+                  ))}
+                </div>
+              ) : (
+                <img src={s.capa} alt="" className="sv__capa" />
+              )}
             </div>
 
             <div className="sv__numeros">

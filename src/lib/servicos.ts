@@ -11,8 +11,8 @@ export type Servico = {
   d: string;
   lede: string;
   capa: string;
-  // Peça inteira (ex.: prancha de identidade): mostra sem cortar no detalhe.
-  capaInteira?: string;
+  // Várias peças no topo da página, em mosaico, no lugar de uma foto só.
+  capaMosaico?: string[];
   numeros: [string, string][];
   inclui: [string, string][];
   etapas: [string, string][];
@@ -31,7 +31,7 @@ const LISTA: Servico[] = [
     d: "Marca, logo e um sistema visual que acompanha a empresa crescer.",
     lede: "Uma marca que parece do tamanho do seu trabalho. Do logo ao último detalhe da papelaria, tudo falando a mesma língua.",
     capa: "/images/candy-placa.jpg",
-    capaInteira: "/images/candy-completo.jpg",
+    capaMosaico: ["/images/realize-logo.jpg", "/images/candy-placa.jpg", "/images/percebeiras-placa.jpg"],
     numeros: [["4 a 6", "semanas do briefing à entrega"], ["3", "rodadas de ajuste incluídas"], ["100%", "dos arquivos entregues editáveis"]],
     inclui: [
       ["Logo", "Versão principal, reduzida e símbolo, em cores e monocromática."],
