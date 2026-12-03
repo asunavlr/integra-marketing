@@ -435,7 +435,7 @@ export default function V2() {
             <span className="v2h__linha"><span>saber que <em>você é bom.</em></span></span>
           </h1>
           <p className="v2h__sub v2h__enter">
-            Captação de conteúdo, gravação de vídeos, tráfego pago e identidade
+            Captação de conteúdo, tráfego pago e identidade
             visual para marcas que precisam
             parar de parecer amadoras, sem perder o que têm de humano.
           </p>
@@ -462,8 +462,8 @@ export default function V2() {
       <section className="v2sec v2sobre" id="sobre">
         <p className="v2rot v2-reveal">Quem faz</p>
         <h2 className="v2big v2-reveal">
-          A gente cuida da sua marca <em>como se fosse nossa.</em> Resultado
-          sem afeto não sustenta.
+          A gente cuida da sua marca <em>como se fosse nossa.</em> Aqui, nada
+          é feito no automático.
         </h2>
         <div className="v2sobre__grade">
           {[["+50", "empresas atendidas"], ["Desde 2024", "impulsionando negócios"], ["4 frentes", "vídeo, anúncio, consultoria e marca"]].map(([k, v]) => (

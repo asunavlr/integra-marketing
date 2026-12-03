@@ -20,11 +20,11 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://integra-marketing.vercel.app"),
   title: "Íntegra Consultoria de Marketing",
   description:
-    "Não basta ser bom. O mercado precisa saber que você é bom. Captação de conteúdo, vídeos, tráfego pago e identidade visual.",
+    "Não basta ser bom. O mercado precisa saber que você é bom. Captação de conteúdo, tráfego pago e identidade visual.",
   openGraph: {
     title: "Íntegra Consultoria de Marketing",
     description:
-      "Não basta ser bom. O mercado precisa saber que você é bom. Captação de conteúdo, vídeos, tráfego pago e identidade visual.",
+      "Não basta ser bom. O mercado precisa saber que você é bom. Captação de conteúdo, tráfego pago e identidade visual.",
     type: "website",
     locale: "pt_BR",
   },
