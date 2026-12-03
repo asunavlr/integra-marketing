@@ -518,7 +518,7 @@ export default function V2() {
             <div className="v2wall__col" key={ci} data-mult={col.mult} style={{ top: col.top }}>
               {col.imgs.map((src, i) => (
                 /* eslint-disable-next-line @next/next/no-img-element */
-                <img key={src + i} src={src} alt="" aria-hidden loading="lazy" />
+                <img key={src + i} src={src} alt="" aria-hidden decoding="async" />
               ))}
             </div>
           ))}
