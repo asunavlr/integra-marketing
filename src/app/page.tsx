@@ -375,7 +375,7 @@ export default function V2() {
       {/* ---------- HERO claro (split editorial) ---------- */}
       <header className="v2h" id="topo">
         <div className="v2h__texto">
-          <p className="v2rot v2h__enter">Consultoria de marketing · desde 2019</p>
+          <p className="v2rot v2h__enter">Consultoria de marketing · desde 2024</p>
           <h1 className="v2h__t">
             <span className="v2h__linha"><span>Presença de marca</span></span>
             <span className="v2h__linha"><span>feita com <em>alma</em></span></span>
@@ -412,7 +412,7 @@ export default function V2() {
           sem afeto não sustenta.
         </h2>
         <div className="v2sobre__grade">
-          {[["+120", "marcas atendidas"], ["6 anos", "de estrada"], ["3 frentes", "marca, conteúdo e mídia"]].map(([k, v]) => (
+          {[["+120", "marcas atendidas"], ["Desde 2024", "de estrada"], ["3 frentes", "marca, conteúdo e mídia"]].map(([k, v]) => (
             <div className="v2stat v2-reveal" key={k}><strong>{k}</strong><span>{v}</span></div>
           ))}
         </div>
