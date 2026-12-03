@@ -141,6 +141,14 @@
 .v2nav__marca .v2marca__simbolo { width: 26px; }
 .v2nav__marca .v2marca__nome { width: 106px; }
 .v2nav__links { display: flex; gap: 4px; }
+.v2nav__links button:has(.v2nav__seta) { display: inline-flex; align-items: center; }
+.v2nav__seta {
+  flex: none;
+  margin-left: 4px; vertical-align: 1px; opacity: 0.55;
+  transition: transform 0.3s var(--curva), opacity 0.3s;
+}
+.v2nav__seta--on { transform: rotate(180deg); opacity: 1; color: var(--ouro); }
+@media (max-width: 860px) { .v2nav__seta { display: none; } }
 .v2sub {
   position: absolute; top: calc(100% - 6px); left: 50%; translate: -50% 0;
   width: min(440px, 90vw); padding: 16px 12px 12px;
@@ -287,7 +295,8 @@
   gap: clamp(32px, 6vw, 96px); margin-top: clamp(64px, 8vw, 120px);
 }
 .v2pessoa__foto { margin: 0; overflow: hidden; border-radius: 20px; }
-.v2pessoa__foto img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block; }
+.v2pessoa__foto { aspect-ratio: 4 / 5; }
+.v2pessoa__foto img { width: 100%; height: 120%; margin-top: -10%; object-fit: cover; display: block; will-change: transform; }
 .v2pessoa__texto { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; }
 .v2pessoa__frase {
   margin: 0; font-family: var(--v2-display), serif; font-size: clamp(24px, 2.6vw, 36px);
@@ -295,14 +304,15 @@
 }
 .v2pessoa__lista { list-style: none; margin: 0; padding: 0; width: 100%; border-top: 1px solid var(--linha); }
 .v2pessoa__lista li {
-  display: grid; grid-template-columns: 120px 1fr; gap: 16px;
+  display: grid; grid-template-columns: 44px 1fr; gap: 12px; align-items: baseline;
   padding: 16px 0; border-bottom: 1px solid var(--linha); font-size: 15px;
 }
-.v2pessoa__lista strong { font-weight: 600; }
-.v2pessoa__lista span { color: var(--tinta-fraca); line-height: 1.6; }
+.v2pessoa__lista strong { font-size: 12px; font-weight: 500; letter-spacing: 0.12em; color: var(--ouro); }
+.v2pessoa__lista span { color: var(--tinta); line-height: 1.6; font-size: 16px; }
 @media (max-width: 860px) {
   .v2pessoa { grid-template-columns: 1fr; }
-  .v2pessoa__foto img { aspect-ratio: 4 / 3; object-position: center 30%; }
+  .v2pessoa__foto { aspect-ratio: 4 / 3; }
+  .v2pessoa__foto img { object-position: center 30%; }
 }
 
 /* ---------- serviços (cards) ---------- */
@@ -594,3 +604,7 @@ button.v2serv__card { font: inherit; color: inherit; text-align: left; cursor: p
 @media (prefers-reduced-motion: reduce) {
   .v2 * { animation: none !important; }
 }
+
+/* Sobre e Serviços colados: o bloco da foto já fecha a seção. */
+.v2sobre { padding-bottom: clamp(48px, 6vw, 80px); }
+.v2serv { padding-top: clamp(48px, 6vw, 80px); }

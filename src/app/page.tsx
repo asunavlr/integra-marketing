@@ -7,7 +7,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowUpRight, ArrowRight, Sun, Moon, Menu, X } from "lucide-react";
+import { ArrowUpRight, ArrowRight, ChevronDown, Sun, Moon, Menu, X } from "lucide-react";
 import { INSTAGRAM, linkWhatsApp } from "@/lib/contato";
 import { createAnimation } from "@/components/ui/skiper-ui/skiper26";
 import { Link001 } from "@/components/ui/skiper-ui/skiper40";
@@ -293,6 +293,14 @@ export default function V2() {
         }
       }
 
+      // Parallax da foto do bloco "Por trás da Íntegra".
+      if (!reduz) {
+        gsap.fromTo(".v2pessoa__foto img", { yPercent: -9 }, {
+          yPercent: 9, ease: "none",
+          scrollTrigger: { trigger: ".v2pessoa__foto", start: "top bottom", end: "bottom top", scrub: true },
+        });
+      }
+
       document.fonts?.ready.then(() => ScrollTrigger.refresh());
     }, raiz);
 
@@ -382,6 +390,9 @@ export default function V2() {
                 staggerFrom="center"
                 staggerDuration={0.02}
               />
+              {SUBMENUS[t] && (
+                <ChevronDown size={13} className={`v2nav__seta ${submenu === t ? "v2nav__seta--on" : ""}`} aria-hidden />
+              )}
             </button>
           ))}
         </div>
@@ -464,11 +475,10 @@ export default function V2() {
       <section className="v2sec v2sobre" id="sobre">
         <p className="v2rot v2-reveal">Quem faz</p>
         <h2 className="v2big v2-reveal">
-          A gente cuida da sua marca <em>como se fosse nossa.</em> Resultado
-          sem afeto não sustenta.
+          Não basta ser bom. <em>O mercado precisa saber que você é bom.</em>
         </h2>
         <div className="v2sobre__grade">
-          {[["+120", "marcas atendidas"], ["Desde 2024", "de estrada"], ["3 frentes", "marca, conteúdo e mídia"]].map(([k, v]) => (
+          {[["+50", "empresas atendidas"], ["Desde 2024", "de estrada"], ["3 frentes", "marca, conteúdo e mídia"]].map(([k, v]) => (
             <div className="v2stat v2-reveal" key={k}><strong>{k}</strong><span>{v}</span></div>
           ))}
         </div>
@@ -485,9 +495,9 @@ export default function V2() {
               repassar o seu projeto para alguém que nunca falou com você.
             </p>
             <ul className="v2pessoa__lista v2-reveal">
-              <li><strong>Perto</strong><span>Conversa pelo WhatsApp, sem intermediário.</span></li>
-              <li><strong>Inteiro</strong><span>Marca, conteúdo e anúncio pensados juntos.</span></li>
-              <li><strong>Claro</strong><span>Escopo e valor fechados antes de começar.</span></li>
+              <li><strong>01</strong><span>Você fala direto com quem cria, pelo WhatsApp.</span></li>
+              <li><strong>02</strong><span>Marca, conteúdo e anúncio pensados juntos, não em pedaços.</span></li>
+              <li><strong>03</strong><span>Escopo e valor combinados antes de começar.</span></li>
             </ul>
             <button className="v2ghost v2-reveal" onClick={() => ir("#servicos")}>Ver os serviços</button>
           </div>
