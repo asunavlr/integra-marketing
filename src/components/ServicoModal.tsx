@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowRight, ArrowUpRight, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, X } from "lucide-react";
 import { FEEDBACKS, SERVICOS } from "@/lib/servicos";
 import { linkWhatsApp } from "@/lib/contato";
 import "./servico.css";
@@ -61,7 +61,7 @@ export function ServicoModal({ slug, onClose, onIr }: { slug: string | null; onC
                 </a>
               </header>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={s.capa} alt="" className="sv__capa" />
+              <img src={s.capaInteira ?? s.capa} alt="" className={`sv__capa ${s.capaInteira ? "sv__capa--inteira" : ""}`} />
             </div>
 
             <div className="sv__numeros">
@@ -86,12 +86,7 @@ export function ServicoModal({ slug, onClose, onIr }: { slug: string | null; onC
                   <h2>{p.nome}</h2>
                   <p>{p.desc}</p>
                 </div>
-                <div className="sv__projeto-grade">
-                  {p.imgs.map((src) => (
-                    /* eslint-disable-next-line @next/next/no-img-element */
-                    <img key={src} src={src} alt={`${p.nome}: ${s.t}`} loading="lazy" />
-                  ))}
-                </div>
+                <Carrossel imgs={p.imgs} alt={`${p.nome}: ${s.t}`} />
               </section>
             ))}
 
@@ -141,5 +136,32 @@ export function ServicoModal({ slug, onClose, onIr }: { slug: string | null; onC
         </motion.div>
       )}
     </AnimatePresence>
+  );
+}
+
+// Carrossel com scroll-snap e setas, no mesmo jeito do portfólio.
+function Carrossel({ imgs, alt }: { imgs: string[]; alt: string }) {
+  const trilho = useRef<HTMLDivElement>(null);
+  const [n, setN] = useState(0);
+  const passo = () => {
+    const el = trilho.current;
+    const item = el?.firstElementChild as HTMLElement | null;
+    return item ? item.offsetWidth + 14 : el?.clientWidth || 1;
+  };
+  const ir = (d: number) => trilho.current?.scrollBy({ left: d * passo(), behavior: "smooth" });
+  return (
+    <div className="sv__car">
+      <div className="sv__car-trilho" ref={trilho} onScroll={(e) => setN(Math.round(e.currentTarget.scrollLeft / passo()))}>
+        {imgs.map((src) => (
+          /* eslint-disable-next-line @next/next/no-img-element */
+          <img key={src} src={src} alt={alt} loading="lazy" />
+        ))}
+      </div>
+      <div className="sv__car-nav">
+        <button onClick={() => ir(-1)} aria-label="Anterior"><ArrowLeft size={16} /></button>
+        <span>{String(n + 1).padStart(2, "0")} / {String(imgs.length).padStart(2, "0")}</span>
+        <button onClick={() => ir(1)} aria-label="Próxima"><ArrowRight size={16} /></button>
+      </div>
+    </div>
   );
 }

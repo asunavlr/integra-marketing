@@ -1,7 +1,7 @@
 /**
  * Conteúdo das páginas de serviço.
  *
- * DEMO: textos são de exemplo. Depoimentos e o projeto Candy são reais. Trocar pelo material real da
+ * DEMO: textos são de exemplo. Depoimentos e projetos de identidade são reais. Trocar pelo material real da
  * Íntegra (escopo, fotos de trabalhos, números e feedbacks de clientes).
  */
 export type Servico = {
@@ -11,6 +11,8 @@ export type Servico = {
   d: string;
   lede: string;
   capa: string;
+  // Peça inteira (ex.: prancha de identidade): mostra sem cortar no detalhe.
+  capaInteira?: string;
   numeros: [string, string][];
   inclui: [string, string][];
   etapas: [string, string][];
@@ -28,6 +30,7 @@ const LISTA: Servico[] = [
     d: "Marca, logo e um sistema visual que acompanha a empresa crescer.",
     lede: "Uma marca que parece do tamanho do seu trabalho. Do logo ao último detalhe da papelaria, tudo falando a mesma língua.",
     capa: "/images/candy-placa.jpg",
+    capaInteira: "/images/candy-completo.jpg",
     numeros: [["4 a 6", "semanas do briefing à entrega"], ["3", "rodadas de ajuste incluídas"], ["100%", "dos arquivos entregues editáveis"]],
     inclui: [
       ["Logo", "Versão principal, reduzida e símbolo, em cores e monocromática."],
@@ -49,6 +52,16 @@ const LISTA: Servico[] = [
         nome: "Candy Doceria",
         desc: "Logo, paleta e aplicações para uma doceria: placa de fachada e sacola.",
         imgs: ["/images/candy-logo.jpg", "/images/candy-placa.jpg", "/images/candy-sacola.jpg", "/images/candy-cores.jpg"],
+      },
+      {
+        nome: "Realize Group Brasil",
+        desc: "Logo principal e secundária em dourado e grafite, paleta e aplicação em canecas.",
+        imgs: ["/images/realize-logo.jpg", "/images/realize-secundaria.jpg", "/images/realize-caneca.jpg", "/images/realize-cores.jpg"],
+      },
+      {
+        nome: "Percebeiras",
+        desc: "Identidade para um café: logo, versões em fundo claro e colorido e placa de fachada.",
+        imgs: ["/images/percebeiras-logo.jpg", "/images/percebeiras-versoes.jpg", "/images/percebeiras-placa.jpg"],
       },
     ],
   },
