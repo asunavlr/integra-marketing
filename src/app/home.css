@@ -616,3 +616,6 @@ button.v2serv__card { font: inherit; color: inherit; text-align: left; cursor: p
 .v2serv { padding-bottom: 0; }
 .v2port__cabeca { padding-top: clamp(64px, 7vw, 100px); }
 .v2serv__seta { z-index: 2 !important; box-sizing: content-box; padding: 8px; border-radius: 50%; background: var(--preto); opacity: 0.9 !important; }
+
+/* foto da cirurgia: enquadra rostos e mãos, não as toucas */
+img[src*="captacao-cirurgia"] { object-position: center 68%; }
