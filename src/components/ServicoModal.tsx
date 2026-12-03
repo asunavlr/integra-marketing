@@ -5,26 +5,12 @@ import { AnimatePresence, motion } from "framer-motion";
 import { ArrowLeft, ArrowRight, ArrowUpRight, X } from "lucide-react";
 import { FEEDBACKS, MARCAS, SERVICOS } from "@/lib/servicos";
 import { linkWhatsApp } from "@/lib/contato";
-import { VersaoB, VersaoC } from "./ServicoVersoes";
 import "./servico.css";
 
 // Página de detalhe de um serviço, aberta por cima do site (#servico/<slug>).
 export function ServicoModal({ slug, onClose, onIr }: { slug: string | null; onClose: () => void; onIr: (slug: string) => void }) {
   const s = SERVICOS.find((x) => x.slug === slug);
   const caixa = useRef<HTMLDivElement>(null);
-  // Três versões da página para comparar (A atual, B editorial, C bento).
-  // Vem de ?estilo=b na URL ou da última escolha salva.
-  const [versao, setVersao] = useState("b");
-  useEffect(() => {
-    let v = new URLSearchParams(location.search).get("estilo");
-    if (!v) try { v = localStorage.getItem("integra-estilo"); } catch {}
-    if (v === "b" || v === "c") setVersao(v);
-  }, []);
-  const escolher = (v: string) => {
-    setVersao(v);
-    try { localStorage.setItem("integra-estilo", v); } catch {}
-    caixa.current?.scrollTo(0, 0);
-  };
 
   useEffect(() => {
     if (!s) return;
@@ -55,25 +41,9 @@ export function ServicoModal({ slug, onClose, onIr }: { slug: string | null; onC
         >
           <div className="sv__barra">
             <p>Serviços / <span>{s.t}</span></p>
-            <div className="sv__barra-dir">
-              <div className="sv__versoes" role="group" aria-label="Versão da página">
-                {["b", "c"].map((v) => (
-                  <button key={v} aria-pressed={versao === v} onClick={() => escolher(v)}>{v.toUpperCase()}</button>
-                ))}
-              </div>
-              <button onClick={onClose} aria-label="Fechar"><X size={16} /></button>
-            </div>
+            <button onClick={onClose} aria-label="Fechar"><X size={16} /></button>
           </div>
 
-          {versao !== "a" ? (
-            <motion.article key={s.slug + versao} className="sv__corpo" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.4 }}>
-              {versao === "b" ? <VersaoB s={s} /> : <VersaoC s={s} />}
-              <button className="sv__prox" onClick={() => onIr(prox.slug)}>
-                <span><small>Próximo serviço</small>{prox.t}</span>
-                <ArrowUpRight size={22} />
-              </button>
-            </motion.article>
-          ) : (
           <motion.article
             key={s.slug}
             className="sv__corpo"
@@ -185,7 +155,6 @@ export function ServicoModal({ slug, onClose, onIr }: { slug: string | null; onC
               <ArrowUpRight size={22} />
             </button>
           </motion.article>
-          )}
         </motion.div>
       )}
     </AnimatePresence>
@@ -193,7 +162,7 @@ export function ServicoModal({ slug, onClose, onIr }: { slug: string | null; onC
 }
 
 // Carrossel com scroll-snap e setas, no mesmo jeito do portfólio.
-export function Carrossel({ imgs, alt }: { imgs: string[]; alt: string }) {
+function Carrossel({ imgs, alt }: { imgs: string[]; alt: string }) {
   const trilho = useRef<HTMLDivElement>(null);
   const [n, setN] = useState(0);
   const passo = () => {

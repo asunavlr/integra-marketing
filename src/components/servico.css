@@ -14,13 +14,13 @@
 }
 .sv__barra p { margin: 0; font-size: 13px; color: var(--tinta-fraca); }
 .sv__barra p span { color: var(--tinta); }
-.sv__barra > .sv__barra-dir > button {
+.sv__barra button {
   display: grid; place-items: center; width: 36px; height: 36px;
   border: 1px solid var(--linha); border-radius: 50%;
   background: transparent; color: var(--tinta); cursor: pointer;
   transition: border-color 0.3s, transform 0.3s var(--curva);
 }
-.sv__barra > .sv__barra-dir > button:hover { border-color: var(--ouro-borda); transform: rotate(90deg); }
+.sv__barra button:hover { border-color: var(--ouro-borda); transform: rotate(90deg); }
 
 .sv__corpo { padding-bottom: 96px; }
 .sv__topo {
