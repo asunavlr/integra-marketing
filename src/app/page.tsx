@@ -535,7 +535,7 @@ export default function V2() {
       {/* ---------- CLIENTES ---------- */}
       <section className="v2sec v2cli" id="clientes">
         <p className="v2rot v2-reveal">Clientes</p>
-        <h2 className="v2big v2-reveal">Marcas que você<br />já <em>conhece.</em></h2>
+        <h2 className="v2big v2-reveal">Marcas que já<br />nos <em>reconhecem.</em></h2>
         <div className="v2cli__grade">
           {CLIENTES.map((c) => (
             <figure className="v2cli__card v2-reveal" key={c.nome}>
