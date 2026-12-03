@@ -1,7 +1,7 @@
 /**
  * Conteúdo das páginas de serviço.
  *
- * DEMO: textos e depoimentos são de exemplo. Trocar pelo material real da
+ * DEMO: textos são de exemplo (depoimentos são reais). Trocar pelo material real da
  * Íntegra (escopo, fotos de trabalhos, números e feedbacks de clientes).
  */
 export type Servico = {
@@ -42,7 +42,7 @@ export const SERVICOS: Servico[] = [
     ],
     galeria: ["/images/retrato-close.jpg", "/images/instagram-tela.jpg", "/images/cadeira.jpg"],
     paraQuem: "Empresas que cresceram mais rápido que a própria marca e hoje sentem que a imagem não acompanha a qualidade do serviço.",
-    fala: { q: "Paramos de parecer amadores da noite para o dia. A marca ficou do tamanho do trabalho.", a: "Marina Alves", c: "Clínica Corpo & Mente" },
+    fala: { q: "Confio muito no seu trabalho e tenho certeza de que vai ficar ainda mais lindo do que imagino. Seu talento é especial, está fazendo parte da realização de um sonho.", a: "Recebido pelo WhatsApp", c: "Cliente da Íntegra" },
   },
   {
     slug: "conteudo",
@@ -66,7 +66,7 @@ export const SERVICOS: Servico[] = [
     ],
     galeria: ["/images/retrato-close.jpg", "/images/celular-maos.jpg", "/images/celular.jpg"],
     paraQuem: "Negócios que sabem que precisam aparecer, mas não têm tempo nem equipe para produzir toda semana.",
-    fala: { q: "Constância que a gente nunca tinha tido. O conteúdo passou a trabalhar sozinho.", a: "Rafael Lima", c: "Ateliê Lima" },
+    fala: { q: "Obrigada inclusive pela sua honestidade. Além do atendimento... encantada. Sou cliente, continuarei e indico.", a: "Recebido pelo WhatsApp", c: "Cliente de social media" },
   },
   {
     slug: "trafego-pago",
@@ -90,7 +90,7 @@ export const SERVICOS: Servico[] = [
     ],
     galeria: ["/images/instagram-tela.jpg", "/images/celular-maos.jpg", "/images/retrato.jpg"],
     paraQuem: "Empresas que já investem em anúncio e não sabem se está dando retorno, ou que querem começar do jeito certo.",
-    fala: { q: "Tráfego pago que finalmente fez sentido: com número e não com achismo.", a: "Bianca Souza", c: "Souza Odontologia" },
+    fala: { q: "Perfeito. Ficou muito bom! Já vou indicar, com certeza.", a: "Recebido pelo WhatsApp", c: "Cliente da Íntegra" },
   },
   {
     slug: "consultoria",
@@ -114,6 +114,6 @@ export const SERVICOS: Servico[] = [
     ],
     galeria: ["/images/cadeira-close.jpg", "/images/retrato.jpg", "/images/filmmaker.jpg"],
     paraQuem: "Quem sente que faz muita coisa no marketing e não sabe o que realmente está funcionando.",
-    fala: { q: "Saímos da reunião sabendo exatamente o que fazer na segunda-feira.", a: "Cliente exemplo", c: "Depoimento de demonstração" },
+    fala: { q: "Perfeito. Ficou muito bom! Já vou indicar, com certeza.", a: "Recebido pelo WhatsApp", c: "Cliente da Íntegra" },
   },
 ];

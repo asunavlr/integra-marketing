@@ -8,7 +8,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight, ArrowRight, Sun, Moon, Menu, X } from "lucide-react";
-import { EMAIL, INSTAGRAM, linkWhatsApp } from "@/lib/contato";
+import { INSTAGRAM, linkWhatsApp } from "@/lib/contato";
 import { createAnimation } from "@/components/ui/skiper-ui/skiper26";
 import { Link001 } from "@/components/ui/skiper-ui/skiper40";
 import { VariableFontHover } from "@/components/ui/variable-font-hover";
@@ -18,10 +18,23 @@ import "./home.css";
 
 gsap.registerPlugin(ScrollTrigger);
 
+// Feedbacks reais recebidos pelo WhatsApp. O print aparece no hover como prova.
 const FALAS = [
-  { q: "Paramos de parecer amadores da noite para o dia. A marca ficou do tamanho do trabalho.", a: "Marina Alves", c: "Clínica Corpo & Mente" },
-  { q: "Constância que a gente nunca tinha tido. O conteúdo passou a trabalhar sozinho.", a: "Rafael Lima", c: "Ateliê Lima" },
-  { q: "Tráfego pago que finalmente fez sentido: com número e não com achismo.", a: "Bianca Souza", c: "Souza Odontologia" },
+  {
+    q: "Confio muito no seu trabalho e tenho certeza de que vai ficar ainda mais lindo do que imagino. Seu talento é especial, está fazendo parte da realização de um sonho.",
+    c: "Identidade visual",
+    print: "/images/feedback-1.jpg",
+  },
+  {
+    q: "Perfeito. Ficou muito bom! Já vou indicar, com certeza.",
+    c: "Cliente da Íntegra",
+    print: "/images/feedback-2.jpg",
+  },
+  {
+    q: "Obrigada inclusive pela sua honestidade. Além do atendimento... encantada. Sou cliente, continuarei e indico.",
+    c: "Social media",
+    print: "/images/feedback-3.jpg",
+  },
 ];
 
 // Parede de fotos estilo skiper30: 4 colunas, cada uma correndo numa
@@ -85,7 +98,6 @@ export default function V2() {
     Contato: [
       ["WhatsApp", "Resposta rápida, direto com a gente", () => open(linkWhatsApp("Olá! Vim pelo site e quero falar sobre um projeto."), "_blank")],
       ["Instagram", "@integra.marketing", () => open(INSTAGRAM, "_blank")],
-      ["E-mail", EMAIL, () => open(`mailto:${EMAIL}`)],
     ],
   };
   const fecharServico = () => {
@@ -519,10 +531,13 @@ export default function V2() {
         <h2 className="v2big v2-reveal">Feedbacks de quem<br />já passou por aqui.</h2>
         <div className="v2dep__grade">
           {FALAS.map((f) => (
-            <figure className="v2fala v2-reveal" key={f.a}>
+            <figure className="v2fala v2-reveal" key={f.print} tabIndex={0}>
               <span className="v2fala__aspas" aria-hidden>“</span>
               <blockquote>{f.q}</blockquote>
-              <figcaption><strong>{f.a}</strong><span>{f.c}</span></figcaption>
+              <figcaption><strong>Recebido pelo WhatsApp</strong><span>{f.c}</span></figcaption>
+              <span className="v2fala__dica" aria-hidden>Passe o mouse para ver a conversa</span>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img className="v2fala__print" src={f.print} alt={`Print da conversa: ${f.q}`} loading="lazy" />
             </figure>
           ))}
         </div>
@@ -543,7 +558,7 @@ export default function V2() {
           <div className="v2ft__cols v2ft__anim">
             <div className="v2ft__col">
               <span className="v2ft__rot">Contato</span>
-              <Link001 href={`mailto:${EMAIL}`} className="v2ft__link">{EMAIL}</Link001>
+              <Link001 href={linkWhatsApp("Olá! Vim pelo site.")} className="v2ft__link">WhatsApp</Link001>
               <Link001 href={INSTAGRAM} className="v2ft__link">Instagram</Link001>
             </div>
             <div className="v2ft__col">
