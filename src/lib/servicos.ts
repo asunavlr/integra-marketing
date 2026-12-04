@@ -57,7 +57,7 @@ const LISTA: Servico[] = [
     d: "Planejamento, roteiro, gravação e edição, com constância e cuidado.",
     lede: "Constância sem perder a qualidade. Planejamento, gravação com celular, gimbal e drone, e edição pronta para postar.",
     capa: "/images/captacao-cirurgia.jpg",
-    numeros: [["12+", "peças por mês no plano mensal"], ["1", "dia de captação por mês"], ["48h", "para os ajustes de edição"]],
+    numeros: [["4 a 6", "peças por mês no plano mensal"], ["1", "dia de captação por mês"], ["48h", "para os ajustes de edição"]],
     inclui: [
       ["Planejamento", "Planejamento estratégico de conteúdo."],
       ["Artes", "Criação de artes e peças para redes sociais."],
@@ -82,7 +82,7 @@ const LISTA: Servico[] = [
     d: "Campanhas guiadas por resultado, medidas de perto.",
     lede: "Anúncio com número, não com achismo. Campanhas no Instagram, Facebook e Google, acompanhadas toda semana.",
     capa: "/images/instagram.jpg",
-    numeros: [["Semanal", "acompanhamento das campanhas"], ["Mensal", "relatório com o que funcionou"], ["0", "fidelidade obrigatória"]],
+    numeros: [["Semanal", "acompanhamento das campanhas"], ["Mensal", "relatório com o que funcionou"], ["3 meses", "de contrato inicial"]],
     inclui: [
       ["Estratégia", "Objetivo, público e verba definidos antes do primeiro anúncio."],
       ["Criativos", "Peças e textos pensados para cada etapa do funil."],
