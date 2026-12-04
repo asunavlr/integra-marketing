@@ -126,7 +126,7 @@ function Peca({ img, legenda, n, raiz }: { img: string; legenda: string; n: numb
     >
       <div className="mc__peca-img">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <motion.img src={img} alt={legenda} loading="lazy" style={{ y }} />
+        <motion.img src={img} alt={legenda} style={{ y }} />
       </div>
       <figcaption><span>{String(n).padStart(2, "0")}</span>{legenda}</figcaption>
     </motion.figure>

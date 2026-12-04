@@ -12,7 +12,7 @@ import { INSTAGRAM, linkWhatsApp } from "@/lib/contato";
 import { createAnimation } from "@/components/ui/skiper-ui/skiper26";
 import { Link001 } from "@/components/ui/skiper-ui/skiper40";
 import { VariableFontHover } from "@/components/ui/variable-font-hover";
-import { FEEDBACKS, SERVICOS } from "@/lib/servicos";
+import { FEEDBACKS, MARCAS, SERVICOS } from "@/lib/servicos";
 import { ServicoModal } from "@/components/ServicoModal";
 import { MarcaPagina } from "@/components/MarcaPagina";
 import "./home.css";
@@ -69,6 +69,27 @@ export default function V2() {
 
   // Detalhe do serviço vive no hash (#servico/<slug>): dá para compartilhar o
   // link e o botão voltar do navegador fecha a página.
+  // Pré-carrega e decodifica todas as imagens do site logo na abertura,
+  // para nada carregar no meio da rolagem ou do arrasto.
+  useEffect(() => {
+    const todas = new Set<string>([
+      ...WALL.flatMap((c) => c.imgs),
+      ...CLIENTES.map((c) => c.img),
+      ...SERVICOS.flatMap((s) => [s.capa, ...(s.capaMosaico || []), ...s.galeria]),
+      ...MARCAS.flatMap((m) => m.pecas.map((p) => p.img)),
+      ...Object.values(FEEDBACKS).map((f) => f.print),
+    ]);
+    const cache: HTMLImageElement[] = [];
+    todas.forEach((src) => {
+      const img = new window.Image();
+      img.decoding = "async";
+      img.src = src;
+      img.decode?.().catch(() => {});
+      cache.push(img);
+    });
+    (window as unknown as { __imgs?: HTMLImageElement[] }).__imgs = cache;
+  }, []);
+
   useEffect(() => {
     const ler = () => {
       const m = location.hash.match(/^#servico\/(.+)$/);
@@ -474,7 +495,7 @@ export default function V2() {
         <div className="v2pessoa">
           <figure className="v2pessoa__foto v2-reveal">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/images/captacao-escritorio.jpg" alt="Fundadora da Íntegra" loading="lazy" />
+            <img src="/images/captacao-escritorio.jpg" alt="Fundadora da Íntegra" />
           </figure>
           <div className="v2pessoa__texto">
             <p className="v2rot v2-reveal">Por trás da Íntegra</p>
@@ -503,7 +524,7 @@ export default function V2() {
             <button type="button" className="v2serv__card v2-reveal" key={s.n} onClick={() => abrirServico(s.slug)}>
               <span className="v2serv__foto" aria-hidden>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={s.capa} alt="" loading="lazy" />
+                <img src={s.capa} alt="" />
               </span>
               <span className="v2serv__n">{s.n}</span>
               <h3>{s.t}</h3>
@@ -541,7 +562,7 @@ export default function V2() {
           {CLIENTES.map((c) => (
             <figure className="v2cli__card v2-reveal" key={c.nome}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={c.img} alt={`Fachada: ${c.nome}`} loading="lazy" />
+              <img src={c.img} alt={`Fachada: ${c.nome}`} />
               <figcaption><small>{c.seg}</small>{c.nome}</figcaption>
             </figure>
           ))}
@@ -560,7 +581,7 @@ export default function V2() {
               <figcaption><strong>Recebido pelo WhatsApp</strong><span>{f.c}</span></figcaption>
               <span className="v2fala__dica" aria-hidden>Passe o mouse para ver a conversa</span>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img className="v2fala__print" src={f.print} alt={`Print da conversa: ${f.q}`} loading="lazy" />
+              <img className="v2fala__print" src={f.print} alt={`Print da conversa: ${f.q}`} />
             </figure>
           ))}
         </div>

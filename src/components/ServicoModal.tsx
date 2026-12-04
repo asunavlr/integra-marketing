@@ -115,7 +115,7 @@ export function ServicoModal({ slug, onClose, onIr }: { slug: string | null; onC
             <div className="sv__galeria">
               {s.galeria.map((g) => (
                 /* eslint-disable-next-line @next/next/no-img-element */
-                <img key={g} src={g} alt="" loading="lazy" />
+                <img key={g} src={g} alt="" />
               ))}
             </div>
 
@@ -143,7 +143,7 @@ export function ServicoModal({ slug, onClose, onIr }: { slug: string | null; onC
                       <blockquote>“{f.q}”</blockquote>
                       <figcaption>Recebido pelo WhatsApp · {f.c}</figcaption>
                       {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={f.print} alt={`Print da conversa: ${f.q}`} loading="lazy" />
+                      <img src={f.print} alt={`Print da conversa: ${f.q}`} />
                     </figure>
                   );
                 })}
