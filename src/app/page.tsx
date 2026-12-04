@@ -28,7 +28,7 @@ const WALL = [
   { top: "-45%", mult: 2.0, imgs: ["/images/w-candy-placa.jpg", "/images/dona-cora-logo.jpg", "/images/w-realize-logo.jpg"] },
   { top: "-95%", mult: 3.3, imgs: ["/images/arte-epg-criancas.jpg", "/images/w-percebeiras-placa.jpg", "/images/samora-logo.jpg"] },
   { top: "-45%", mult: 1.25, imgs: ["/images/andreia-caneca.jpg", "/images/w-candy-sacola.jpg", "/images/arte-imovel.jpg"] },
-  { top: "-75%", mult: 3.0, imgs: ["/images/captacao-escritorio.jpg", "/images/w-realize-caneca.jpg", "/images/dona-cora-xicara.jpg"] },
+  { top: "-75%", mult: 3.0, imgs: ["/images/w-percebeiras-vinho.jpg", "/images/w-realize-caneca.jpg", "/images/dona-cora-xicara.jpg"] },
 ];
 
 // Clientes atendidos: fachadas reais, para quem já reconhece a marca na rua.
