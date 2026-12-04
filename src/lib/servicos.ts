@@ -31,7 +31,7 @@ const LISTA: Servico[] = [
     d: "Muito além de uma identidade visual, uma marca com propósito e personalidade.",
     lede: "Uma marca que parece do tamanho do seu trabalho. Do logo ao último detalhe da papelaria, tudo falando a mesma língua.",
     capa: "/images/candy-placa.jpg",
-    capaMosaico: ["/images/realize-logo.jpg", "/images/candy-placa.jpg", "/images/percebeiras-placa.jpg"],
+    capaMosaico: ["/images/realize-logo.jpg", "/images/candy-logo.jpg", "/images/w-percebeiras-placa.jpg"],
     numeros: [["4 a 6", "semanas do briefing à entrega"], ["3", "rodadas de ajuste incluídas"], ["100%", "dos arquivos entregues editáveis"]],
     inclui: [
       ["Logo", "Versão principal, reduzida e símbolo, em cores e monocromática."],
