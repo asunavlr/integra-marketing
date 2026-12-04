@@ -234,7 +234,7 @@ export const MARCAS: Marca[] = [
     pecas: [
       { img: "/images/realize-logo.jpg", legenda: "Logo principal" },
       { img: "/images/realize-secundaria.jpg", legenda: "Logo secundária" },
-      { img: "/images/realize-caneca.jpg", legenda: "Canecas" },
+      { img: "/images/realize-caneca-2.jpg", legenda: "Canecas" },
       { img: "/images/realize-cores.jpg", legenda: "Paleta" },
     ],
   },

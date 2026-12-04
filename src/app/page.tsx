@@ -28,15 +28,15 @@ const WALL = [
   { top: "-45%", mult: 2.0, imgs: ["/images/w-candy-logo.jpg", "/images/dona-cora-logo.jpg", "/images/w-realize-logo.jpg"] },
   { top: "-95%", mult: 3.3, imgs: ["/images/alecrim-logo.jpg", "/images/w-percebeiras-placa.jpg", "/images/samora-logo.jpg"] },
   { top: "-45%", mult: 1.25, imgs: ["/images/andreia-caneca.jpg", "/images/w-candy-sacola.jpg", "/images/aurora-logo.jpg"] },
-  { top: "-75%", mult: 3.0, imgs: ["/images/dona-cora-xicara.jpg", "/images/w-realize-caneca.jpg", "/images/opcao-logo.jpg"] },
+  { top: "-75%", mult: 3.0, imgs: ["/images/dona-cora-xicara.jpg", "/images/w-realize-caneca-2.jpg", "/images/opcao-logo.jpg"] },
 ];
 
 // Clientes atendidos: fachadas reais, para quem já reconhece a marca na rua.
 const CLIENTES = [
   { nome: "Escola Pinguinho de Gente", seg: "Educação", img: "/images/cliente-pinguinho.jpg" },
+  { nome: "Futtura Soluções Imobiliárias", seg: "Imobiliária", img: "/images/cliente-futtura.jpg" },
   { nome: "Hotel São Tomé", seg: "Hotelaria", img: "/images/cliente-sao-tome.jpg" },
   { nome: "Ênfase Embalagens", seg: "Embalagens personalizadas", img: "/images/cliente-enfase.jpg" },
-  { nome: "Futtura Soluções Imobiliárias", seg: "Imobiliária", img: "/images/cliente-futtura.jpg" },
 ];
 
 // Título com letras que se espalham e convergem no scroll (skiper31),
