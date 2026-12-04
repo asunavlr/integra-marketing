@@ -54,7 +54,7 @@ const LISTA: Servico[] = [
     slug: "captacao-conteudo",
     n: "02",
     t: "Captação de conteúdo",
-    d: "Captação de conteúdo e edição, com constância e cuidado.",
+    d: "Planejamento, roteiro, gravação e edição, com constância e cuidado.",
     lede: "Constância sem perder a qualidade. Planejamento, gravação com celular, gimbal e drone, e edição pronta para postar.",
     capa: "/images/captacao-cirurgia.jpg",
     numeros: [["12+", "peças por mês no plano mensal"], ["1", "dia de captação por mês"], ["48h", "para os ajustes de edição"]],
