@@ -25,7 +25,7 @@ const FALAS = Object.values(FEEDBACKS);
 // Parede de fotos estilo skiper30: 4 colunas, cada uma correndo numa
 // velocidade (múltiplo da altura da tela), com offset inicial próprio.
 const WALL = [
-  { top: "-45%", mult: 2.0, imgs: ["/images/w-candy-placa.jpg", "/images/dona-cora-logo.jpg", "/images/w-realize-logo.jpg"] },
+  { top: "-45%", mult: 2.0, imgs: ["/images/w-candy-logo.jpg", "/images/dona-cora-logo.jpg", "/images/w-realize-logo.jpg"] },
   { top: "-95%", mult: 3.3, imgs: ["/images/alecrim-logo.jpg", "/images/w-percebeiras-placa.jpg", "/images/samora-logo.jpg"] },
   { top: "-45%", mult: 1.25, imgs: ["/images/andreia-caneca.jpg", "/images/w-candy-sacola.jpg", "/images/aurora-logo.jpg"] },
   { top: "-75%", mult: 3.0, imgs: ["/images/dona-cora-xicara.jpg", "/images/w-realize-caneca.jpg", "/images/opcao-logo.jpg"] },
