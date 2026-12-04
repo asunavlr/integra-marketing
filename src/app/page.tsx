@@ -542,7 +542,7 @@ export default function V2() {
           <p className="v2rot v2-reveal">Repertório</p>
           <h2 className="v2big v2-reveal">Trabalhos que já <em>estão na rua.</em></h2>
         </div>
-        <div className="v2wall" data-lenis-prevent>
+        <div className="v2wall">
           {WALL.map((col, ci) => (
             <div className="v2wall__col" key={ci} data-mult={col.mult} style={{ top: col.top }}>
               {col.imgs.map((src, i) => (
