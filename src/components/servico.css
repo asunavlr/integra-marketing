@@ -145,3 +145,4 @@
   .sv__galeria { grid-template-columns: 1fr 1fr; }
   .sv__galeria img:nth-child(3) { display: block; }
 }
+.sv__car-trilho { -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; }

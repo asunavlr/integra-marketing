@@ -171,12 +171,22 @@ function Carrossel({ imgs, alt }: { imgs: string[]; alt: string }) {
     return item ? item.offsetWidth + 14 : el?.clientWidth || 1;
   };
   const ir = (d: number) => trilho.current?.scrollBy({ left: d * passo(), behavior: "smooth" });
+  // Atualiza o contador no máximo uma vez por quadro, e só quando muda.
+  const quadro = useRef(0);
+  const contar = () => {
+    if (quadro.current) return;
+    quadro.current = requestAnimationFrame(() => {
+      quadro.current = 0;
+      const el = trilho.current;
+      if (el) setN((v) => { const x = Math.round(el.scrollLeft / passo()); return x === v ? v : x; });
+    });
+  };
   return (
     <div className="sv__car">
-      <div className="sv__car-trilho" ref={trilho} onScroll={(e) => setN(Math.round(e.currentTarget.scrollLeft / passo()))}>
+      <div className="sv__car-trilho" ref={trilho} onScroll={contar}>
         {imgs.map((src) => (
           /* eslint-disable-next-line @next/next/no-img-element */
-          <img key={src} src={src} alt={alt} loading="lazy" />
+          <img key={src} src={src} alt={alt} decoding="async" />
         ))}
       </div>
       <div className="sv__car-nav">
