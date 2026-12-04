@@ -138,3 +138,10 @@
   .sv__etapas { grid-template-columns: 1fr; }
 }
 .sv__galeria img[src*="rancho-logo"] { object-fit: contain; background: #efdcb0; }
+
+/* Galeria com 4 peças: 4 colunas no desktop, 2x2 no celular (todas aparecem) */
+.sv__galeria { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
+@media (max-width: 760px) {
+  .sv__galeria { grid-template-columns: 1fr 1fr; }
+  .sv__galeria img:nth-child(3) { display: block; }
+}
