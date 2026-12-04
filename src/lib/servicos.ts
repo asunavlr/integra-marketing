@@ -32,7 +32,7 @@ const LISTA: Servico[] = [
     lede: "Uma marca que parece do tamanho do seu trabalho. Do logo ao último detalhe da papelaria, tudo falando a mesma língua.",
     capa: "/images/candy-placa.jpg",
     capaMosaico: ["/images/realize-logo.jpg", "/images/candy-logo.jpg", "/images/w-percebeiras-placa.jpg"],
-    numeros: [["4 a 6", "semanas do briefing à entrega"], ["3", "rodadas de ajuste incluídas"], ["100%", "dos arquivos entregues editáveis"]],
+    numeros: [["1 semana", "do briefing à entrega"], ["3", "rodadas de ajuste incluídas"], ["100%", "dos arquivos entregues editáveis"]],
     inclui: [
       ["Logo", "Versão principal, reduzida e símbolo, em cores e monocromática."],
       ["Paleta e tipografia", "Cores e fontes escolhidas para a marca ser reconhecida de longe."],
