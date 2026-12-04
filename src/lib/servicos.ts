@@ -45,7 +45,7 @@ const LISTA: Servico[] = [
       ["Criação", "Desenho do logo e do sistema, com ajustes até ficar certo."],
       ["Entrega", "Arquivos finais, manual e as primeiras aplicações prontas."],
     ],
-    galeria: ["/images/dona-cora-logo.jpg", "/images/samora-logo.jpg", "/images/andreia-caneca.jpg", "/images/rancho-logo.jpg"],
+    galeria: ["/images/dona-cora-logo.jpg", "/images/samora-logo.jpg", "/images/w-pink-cherrie.jpg", "/images/andreia-caneca.jpg", "/images/alecrim-logo.jpg", "/images/aurora-logo.jpg", "/images/opcao-logo.jpg", "/images/w-rancho-logo.jpg"],
     paraQuem: "Empresas que cresceram mais rápido que a própria marca e hoje sentem que a imagem não acompanha a qualidade do serviço.",
     feedbacks: ["fb1"],
     projetos: ["candy", "realize", "percebeiras"],
