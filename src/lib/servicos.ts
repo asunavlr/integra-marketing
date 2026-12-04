@@ -28,7 +28,7 @@ const LISTA: Servico[] = [
     slug: "identidade-visual",
     n: "01",
     t: "Identidade visual",
-    d: "Marca, logo e um sistema visual que acompanha a empresa crescer.",
+    d: "Muito além de uma identidade visual, uma marca com propósito e personalidade.",
     lede: "Uma marca que parece do tamanho do seu trabalho. Do logo ao último detalhe da papelaria, tudo falando a mesma língua.",
     capa: "/images/candy-placa.jpg",
     capaMosaico: ["/images/realize-logo.jpg", "/images/candy-placa.jpg", "/images/percebeiras-placa.jpg"],
