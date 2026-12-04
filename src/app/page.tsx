@@ -495,7 +495,7 @@ export default function V2() {
         <div className="v2pessoa">
           <figure className="v2pessoa__foto v2-reveal">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/images/captacao-escritorio.jpg" alt="Fundadora da Íntegra" />
+            <img src="/images/por-tras.jpg" alt="Equipe da Íntegra" />
           </figure>
           <div className="v2pessoa__texto">
             <p className="v2rot v2-reveal">Por trás da Íntegra</p>

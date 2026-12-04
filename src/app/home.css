@@ -674,3 +674,4 @@ img[src*="captacao-cirurgia"] { object-position: center 68%; }
 .v2ft__credito:hover { opacity: 1; color: var(--ouro); }
 /* Grão em tela cheia pesa na rolagem do celular: só no desktop */
 @media (hover: none), (max-width: 760px) { .v2__grao { display: none; } }
+img[src*="por-tras"] { object-position: center 22%; }
