@@ -53,7 +53,7 @@ const LISTA: Servico[] = [
   {
     slug: "captacao-conteudo",
     n: "02",
-    t: "Captação e conteúdo",
+    t: "Captação de conteúdo",
     d: "Captação de conteúdo e edição, com constância e cuidado.",
     lede: "Constância sem perder a qualidade. Planejamento, gravação com celular, gimbal e drone, e edição pronta para postar.",
     capa: "/images/captacao-cirurgia.jpg",
