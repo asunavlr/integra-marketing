@@ -25,10 +25,10 @@ const FALAS = Object.values(FEEDBACKS);
 // Parede de fotos estilo skiper30: 4 colunas, cada uma correndo numa
 // velocidade (múltiplo da altura da tela), com offset inicial próprio.
 const WALL = [
-  { top: "-45%", mult: 2.0, imgs: ["/images/w-candy-placa.jpg", "/images/filmmaker.jpg", "/images/w-realize-logo.jpg"] },
-  { top: "-95%", mult: 3.3, imgs: ["/images/retrato.jpg", "/images/w-percebeiras-placa.jpg", "/images/celular-maos.jpg"] },
-  { top: "-45%", mult: 1.25, imgs: ["/images/cadeira.jpg", "/images/w-candy-sacola.jpg", "/images/cadeira-close.jpg"] },
-  { top: "-75%", mult: 3.0, imgs: ["/images/retrato-close.jpg", "/images/instagram-tela.jpg", "/images/celular.jpg"] },
+  { top: "-45%", mult: 2.0, imgs: ["/images/w-candy-placa.jpg", "/images/dona-cora-logo.jpg", "/images/w-realize-logo.jpg"] },
+  { top: "-95%", mult: 3.3, imgs: ["/images/arte-epg-criancas.jpg", "/images/w-percebeiras-placa.jpg", "/images/samora-logo.jpg"] },
+  { top: "-45%", mult: 1.25, imgs: ["/images/andreia-caneca.jpg", "/images/w-candy-sacola.jpg", "/images/arte-imovel.jpg"] },
+  { top: "-75%", mult: 3.0, imgs: ["/images/captacao-escritorio.jpg", "/images/w-realize-caneca.jpg", "/images/dona-cora-xicara.jpg"] },
 ];
 
 // Clientes atendidos: fachadas reais, para quem já reconhece a marca na rua.
@@ -519,7 +519,7 @@ export default function V2() {
       <section className="v2port" id="portfolio">
         <div className="v2port__cabeca">
           <p className="v2rot v2-reveal">Repertório</p>
-          <h2 className="v2big v2-reveal">Trabalho que já <em>está na rua.</em></h2>
+          <h2 className="v2big v2-reveal">Trabalhos que já <em>estão na rua.</em></h2>
         </div>
         <div className="v2wall" data-lenis-prevent>
           {WALL.map((col, ci) => (
