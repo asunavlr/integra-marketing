@@ -675,3 +675,4 @@ img[src*="captacao-cirurgia"] { object-position: center 68%; }
 /* Grão em tela cheia pesa na rolagem do celular: só no desktop */
 @media (hover: none), (max-width: 760px) { .v2__grao { display: none; } }
 img[src*="por-tras"] { object-position: center 22%; }
+@media (max-width: 760px) { .v2wall img[src*="w-realize-logo"] { display: none !important; } }
