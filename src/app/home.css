@@ -377,7 +377,6 @@ button.v2serv__card { font: inherit; color: inherit; text-align: left; cursor: p
 .v2wall__col img {
   width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover;
   border-radius: 12px; display: block; pointer-events: none;
-  filter: brightness(0.9) saturate(1.06);
 }
 
 /* No celular a parede vira grade de duas colunas que rola com a página: as
@@ -675,3 +674,7 @@ img[src*="captacao-cirurgia"] { object-position: center 68%; }
 .v2ft__credito:hover { opacity: 1; color: var(--ouro); }
 /* Grão em tela cheia pesa na rolagem do celular: só no desktop */
 @media (hover: none), (max-width: 760px) { .v2__grao { display: none; } }
+
+/* Parede: isola a pintura para o parallax não repintar a página toda */
+.v2wall { contain: paint; }
+.v2wall__col { backface-visibility: hidden; transform: translateZ(0); }
