@@ -674,7 +674,3 @@ img[src*="captacao-cirurgia"] { object-position: center 68%; }
 .v2ft__credito:hover { opacity: 1; color: var(--ouro); }
 /* Grão em tela cheia pesa na rolagem do celular: só no desktop */
 @media (hover: none), (max-width: 760px) { .v2__grao { display: none; } }
-
-/* Parede: isola a pintura para o parallax não repintar a página toda */
-.v2wall { contain: paint; }
-.v2wall__col { backface-visibility: hidden; transform: translateZ(0); }
