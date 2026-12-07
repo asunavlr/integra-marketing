@@ -8,7 +8,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight, ArrowRight, ChevronDown, Sun, Moon, Menu, X } from "lucide-react";
-import { INSTAGRAM, linkWhatsApp } from "@/lib/contato";
+import { EMAIL, INSTAGRAM, linkWhatsApp } from "@/lib/contato";
 import { createAnimation } from "@/components/ui/skiper-ui/skiper26";
 import { Link001 } from "@/components/ui/skiper-ui/skiper40";
 import { VariableFontHover } from "@/components/ui/variable-font-hover";
@@ -116,6 +116,7 @@ export default function V2() {
     Contato: [
       ["WhatsApp", "Resposta rápida, direto com a gente", () => open(linkWhatsApp("Olá! Vim pelo site e quero falar sobre um projeto."), "_blank")],
       ["Instagram", "@integra.marketing", () => open(INSTAGRAM, "_blank")],
+      ["E-mail", EMAIL, () => { location.href = `mailto:${EMAIL}`; }],
     ],
   };
   const fecharServico = () => {
@@ -604,6 +605,7 @@ export default function V2() {
               <span className="v2ft__rot">Contato</span>
               <Link001 href={linkWhatsApp("Olá! Vim pelo site.")} className="v2ft__link">WhatsApp</Link001>
               <Link001 href={INSTAGRAM} className="v2ft__link">Instagram</Link001>
+              <Link001 href={`mailto:${EMAIL}`} className="v2ft__link">E-mail</Link001>
             </div>
             <div className="v2ft__col">
               <span className="v2ft__rot">Navegar</span>
