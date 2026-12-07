@@ -17,7 +17,7 @@ const corpo = Manrope({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://integra-marketing.vercel.app"),
+  metadataBase: new URL("https://integramarketingbrasil.com.br"),
   title: "Íntegra Consultoria de Marketing",
   description:
     "Não basta ser bom. O mercado precisa saber que você é bom. Captação de conteúdo, tráfego pago e identidade visual.",
